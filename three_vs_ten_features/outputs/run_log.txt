@@ -1,0 +1,19 @@
+2026-12-06 19:43:53 | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e
+2026-12-06 19:43:53 | Speakers: devit=20, gemini_V1=9, gemini_V2=10, gemini_V3=11, gemini_V4=10, gemini_V5=10, limhak=10, meng=10, tong=10
+2026-12-06 19:43:53 | 3 features: in-sample acc=0.980 bal=0.980 | speaker-indep acc=0.933 bal=0.939 sens=0.990 spec=0.888 TP=198 TN=222 FP=28 FN=2
+2026-12-06 19:43:54 | 10 features: in-sample acc=0.930 bal=0.930 | speaker-indep acc=0.864 bal=0.873 sens=0.945 spec=0.800 TP=189 TN=200 FP=50 FN=11
+2026-12-06 19:43:54 | Per split: 3 better in 12, tie 7, 10 better in 1 of 20; median diff = +0.050; Wilcoxon p = 0.0026 (splits share speakers, so treat p as indicative only)
+2026-12-06 19:43:54 | Accuracy per held-out speaker:
+           3 features  10 features  n_clips
+speaker                                    
+devit           1.000        0.920       20
+gemini_V1       1.000        0.917        9
+gemini_V2       0.975        0.825       10
+gemini_V3       0.977        0.977       11
+gemini_V4       1.000        1.000       10
+gemini_V5       1.000        1.000       10
+limhak          0.940        0.640       10
+meng            0.500        0.520       10
+tong            1.000        1.000       10
+2026-12-06 19:43:54 | Clips whose correct-rate differs between models: 19 (3 better on 16, 10 better on 3)
+2026-12-06 19:43:55 | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e (UNCHANGED)

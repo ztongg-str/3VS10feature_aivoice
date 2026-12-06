@@ -1,0 +1,3 @@
+model,TP,TN,FP,FN,N,Accuracy,Precision,Recall,Specificity,F1,Balanced_acc
+"Duplicates removed only, speaker-independent",191,205,45,9,450,0.88,0.809322033898305,0.955,0.82,0.8761467889908257,0.8875
+"Duplicates removed only, in-sample",50,45,5,0,100,0.95,0.9090909090909091,1.0,0.9,0.9523809523809523,0.95

@@ -1,0 +1,10 @@
+speaker,3 features,10 features,n_clips
+devit,1.0,0.92,20
+gemini_V1,1.0,0.9166666666666666,9
+gemini_V2,0.975,0.825,10
+gemini_V3,0.9772727272727273,0.9772727272727273,11
+gemini_V4,1.0,1.0,10
+gemini_V5,1.0,1.0,10
+limhak,0.94,0.64,10
+meng,0.5,0.52,10
+tong,1.0,1.0,10

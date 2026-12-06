@@ -1,0 +1,4 @@
+dropped,kept_partner,spearman_r,reason
+pause_max,pause_mean,0.9128293811188319,lower train AUC (0.772 vs 0.786)
+spec_centroid_mean,spec_bandwidth_mean,0.8906210621062106,lower train AUC (0.755 vs 0.815)
+spec_bandwidth_mean,lfcc2_mean,-0.8569216921692169,partner is a forced cepstral feature

@@ -1,0 +1,20 @@
+file_name,speaker,3 features,10 features,label
+gemini_V1_10.wav,gemini_V1,1.0,0.75,ai
+gemini_V1_26.wav,gemini_V1,1.0,0.75,ai
+gemini_V1_33.wav,gemini_V1,1.0,0.75,ai
+gemini_V2_09.wav,gemini_V2,0.75,0.25,ai
+gemini_V2_27.wav,gemini_V2,1.0,0.0,ai
+gemini_V3_12.wav,gemini_V3,1.0,0.75,ai
+gemini_V3_19.wav,gemini_V3,0.75,1.0,ai
+31_real_devit.wav,devit,1.0,0.2,human
+32_real_devit.wav,devit,1.0,0.6,human
+34_real_devit.wav,devit,1.0,0.6,human
+11_real_Limhak.wav,limhak,1.0,0.2,human
+12_real_Limhak.wav,limhak,1.0,0.4,human
+13_real_Limhak.wav,limhak,1.0,0.8,human
+16_real_Limhak.wav,limhak,1.0,0.0,human
+18_real_Limhak.wav,limhak,1.0,0.4,human
+19_real_Limhak.wav,limhak,0.6,0.8,human
+23_real_meng.wav,meng,0.0,1.0,human
+27_real_meng.wav,meng,1.0,0.8,human
+28_real_meng.wav,meng,1.0,0.4,human

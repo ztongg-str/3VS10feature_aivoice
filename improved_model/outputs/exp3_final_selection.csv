@@ -1,0 +1,11 @@
+feature,train_auc_all_clips,selected
+lfcc1_std,0.9683999999999999,True
+lfcc2_mean,0.9508,True
+mfcc6_std,0.9356,True
+spec_bandwidth_mean,0.8148,False
+syllable_rate,0.8146,True
+pause_mean,0.655483870967742,True
+pause_max,0.632258064516129,True
+silence_speech_ratio,0.6193548387096774,True
+spec_centroid_mean,0.7552,False
+f0_std,0.6672,True

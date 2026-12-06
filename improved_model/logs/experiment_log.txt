@@ -1,0 +1,932 @@
+2026-12-05 13:35:42 | exp1 | INFO | ======================================================================
+2026-12-05 13:35:42 | exp1 | INFO | START exp1_speaker_holdout.py  (python 3.11.9, pandas 3.1.2, numpy 2.4.6)
+2026-12-05 13:35:42 | exp1 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e
+2026-12-05 13:35:42 | exp1 | INFO | Speakers: devit=20, gemini_V1=9, gemini_V2=10, gemini_V3=11, gemini_V4=10, gemini_V5=10, limhak=10, meng=10, tong=10
+2026-12-05 13:35:42 | exp1 | INFO | Previous-model features (10): ['lfcc1_std', 'lfcc2_mean', 'mfcc6_std', 'spec_bandwidth_mean', 'syllable_rate', 'pause_mean', 'pause_max', 'silence_speech_ratio', 'spec_centroid_mean', 'f0_std']
+2026-12-05 13:35:42 | exp1 | INFO | Previous model IN-SAMPLE: TP=48 TN=45 FP=5 FN=2 | Acc=0.930 Prec=0.906 Rec=0.960 F1=0.932 Spec=0.900 BalAcc=0.930
+2026-12-05 13:35:42 | exp1 | INFO | prev fold human=devit   ai=gemini_V1: n_test=29 TP=6 TN=20 FP=0 FN=3 acc=0.897 bal_acc=0.833 features=10
+2026-12-05 13:35:42 | exp1 | INFO | prev fold human=devit   ai=gemini_V2: n_test=30 TP=8 TN=19 FP=1 FN=2 acc=0.900 bal_acc=0.875 features=10
+2026-12-05 13:35:42 | exp1 | INFO | prev fold human=devit   ai=gemini_V3: n_test=31 TP=10 TN=18 FP=2 FN=1 acc=0.903 bal_acc=0.905 features=10
+2026-12-05 13:35:42 | exp1 | INFO | prev fold human=devit   ai=gemini_V4: n_test=30 TP=10 TN=18 FP=2 FN=0 acc=0.933 bal_acc=0.950 features=10
+2026-12-05 13:35:42 | exp1 | INFO | prev fold human=devit   ai=gemini_V5: n_test=30 TP=10 TN=17 FP=3 FN=0 acc=0.900 bal_acc=0.925 features=10
+2026-12-05 13:35:42 | exp1 | INFO | prev fold human=limhak  ai=gemini_V1: n_test=19 TP=9 TN=7 FP=3 FN=0 acc=0.842 bal_acc=0.850 features=10
+2026-12-05 13:35:42 | exp1 | INFO | prev fold human=limhak  ai=gemini_V2: n_test=20 TP=8 TN=9 FP=1 FN=2 acc=0.850 bal_acc=0.850 features=10
+2026-12-05 13:35:43 | exp1 | INFO | prev fold human=limhak  ai=gemini_V3: n_test=21 TP=11 TN=3 FP=7 FN=0 acc=0.667 bal_acc=0.650 features=10
+2026-12-05 13:35:43 | exp1 | INFO | prev fold human=limhak  ai=gemini_V4: n_test=20 TP=10 TN=6 FP=4 FN=0 acc=0.800 bal_acc=0.800 features=10
+2026-12-05 13:35:43 | exp1 | INFO | prev fold human=limhak  ai=gemini_V5: n_test=20 TP=10 TN=7 FP=3 FN=0 acc=0.850 bal_acc=0.850 features=10
+2026-12-05 13:35:43 | exp1 | INFO | prev fold human=meng    ai=gemini_V1: n_test=19 TP=9 TN=6 FP=4 FN=0 acc=0.789 bal_acc=0.800 features=10
+2026-12-05 13:35:43 | exp1 | INFO | prev fold human=meng    ai=gemini_V2: n_test=20 TP=9 TN=6 FP=4 FN=1 acc=0.750 bal_acc=0.750 features=10
+2026-12-05 13:35:43 | exp1 | INFO | prev fold human=meng    ai=gemini_V3: n_test=21 TP=11 TN=4 FP=6 FN=0 acc=0.714 bal_acc=0.700 features=10
+2026-12-05 13:35:43 | exp1 | INFO | prev fold human=meng    ai=gemini_V4: n_test=20 TP=10 TN=5 FP=5 FN=0 acc=0.750 bal_acc=0.750 features=10
+2026-12-05 13:35:43 | exp1 | INFO | prev fold human=meng    ai=gemini_V5: n_test=20 TP=10 TN=5 FP=5 FN=0 acc=0.750 bal_acc=0.750 features=10
+2026-12-05 13:35:43 | exp1 | INFO | prev fold human=tong    ai=gemini_V1: n_test=19 TP=9 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=10
+2026-12-05 13:35:43 | exp1 | INFO | prev fold human=tong    ai=gemini_V2: n_test=20 TP=8 TN=10 FP=0 FN=2 acc=0.900 bal_acc=0.900 features=10
+2026-12-05 13:35:43 | exp1 | INFO | prev fold human=tong    ai=gemini_V3: n_test=21 TP=11 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=10
+2026-12-05 13:35:43 | exp1 | INFO | prev fold human=tong    ai=gemini_V4: n_test=20 TP=10 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=10
+2026-12-05 13:35:43 | exp1 | INFO | prev fold human=tong    ai=gemini_V5: n_test=20 TP=10 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=10
+2026-12-05 13:35:43 | exp1 | INFO | Previous model SPEAKER-INDEPENDENT (pooled over 20 splits, 450 test decisions): TP=189 TN=200 FP=50 FN=11 | Acc=0.864 Prec=0.791 Rec=0.945 F1=0.861 Spec=0.800 BalAcc=0.873
+2026-12-05 13:35:43 | exp1 | INFO | Per-split balanced accuracy: min=0.650 median=0.850 max=1.000
+2026-12-05 13:35:43 | exp1 | INFO | Accuracy per held-out speaker:
+            mean  size
+speaker               
+devit      0.920   100
+gemini_V1  0.917    36
+gemini_V2  0.825    40
+gemini_V3  0.977    44
+gemini_V4  1.000    40
+gemini_V5  1.000    40
+limhak     0.640    50
+meng       0.520    50
+tong       1.000    50
+2026-12-05 13:35:44 | exp1 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e  (UNCHANGED)
+2026-12-05 13:35:44 | exp1 | INFO | END exp1_speaker_holdout.py
+2026-12-05 13:36:30 | exp2 | INFO | ======================================================================
+2026-12-05 13:36:30 | exp2 | INFO | START exp2_pause_zero_investigation.py  (python 3.11.9, pandas 3.1.2, numpy 2.4.6)
+2026-12-05 13:36:30 | exp2 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e
+2026-12-05 13:36:30 | exp2 | INFO | pause_mean==0: 19 clips (19 human, 0 AI)
+2026-12-05 13:36:30 | exp2 | INFO | pause_mean==0 rows identical to n_pauses==0 rows: True
+2026-12-05 13:36:30 | exp2 | INFO | On those rows pause_max==0: True, silence_speech_ratio==0: True
+2026-12-05 13:36:30 | exp2 | INFO | Zero pause_mean by speaker:
+pause_mean  non_zero  zero
+speaker                   
+devit              5    15
+gemini_V1          9     0
+gemini_V2         10     0
+gemini_V3         11     0
+gemini_V4         10     0
+gemini_V5         10     0
+limhak             7     3
+meng              10     0
+tong               9     1
+2026-12-05 13:36:30 | exp2 | INFO | Zero-pause files: 10_real_tong.wav, 14_real_Limhak.wav, 15_real_Limhak.wav, 20_real_Limhak.wav, 36_real_devit.wav, 37_real_devit.wav, 38_real_devit.wav, 39_real_devit.wav, 40_real_devit.wav, 41_real_devit.wav, 42_real_devit.wav, 43_real_devit.wav, 44_real_devit.wav, 45_real_devit.wav, 46_real_devit.wav, 47_real_devit.wav, 48_real_devit.wav, 49_real_devit.wav, 50_real_devit.wav
+2026-12-05 13:36:30 | exp2 | INFO | Smallest non-zero pause_max = 0.160s; all pause_max are whole multiples of 0.032 s: True -> detector uses 32 ms frames and a minimum pause of ~0.16 s (5 frames)
+2026-12-05 13:36:30 | exp2 | INFO | Sanity: silence_speech_ratio vs total_pause/(duration-total_pause): r=0.9997, max abs diff=0.0082 -> the three pause features are computed consistently from one pause list
+2026-12-05 13:36:30 | exp2 | INFO | Human clips, zero-pause (n=19) vs has-pause (n=31):
+           feature  median_zero_pause  median_has_pause  mannwhitney_p
+      duration_sec            10.6489           12.4480         0.7190
+         mfcc1_std            77.3847           94.7431         0.0000
+         lfcc1_std            49.5485           64.0095         0.0003
+        mfcc1_mean          -228.4329         -241.8070         0.0753
+spec_centroid_mean           948.9584         1370.8721         0.1501
+     syllable_rate             3.8654            4.2357         0.0550
+2026-12-05 13:36:30 | exp2 | INFO | Human clips whose duration is NOT a multiple of 32 ms (different recording/export path): 09_real_tong.wav, 10_real_tong.wav, 11_real_Limhak.wav, 14_real_Limhak.wav, 20_real_Limhak.wav, 36_real_devit.wav, 37_real_devit.wav, 38_real_devit.wav, 39_real_devit.wav, 45_real_devit.wav, 46_real_devit.wav, 49_real_devit.wav
+2026-12-05 13:36:30 | exp2 | INFO | All AI clips on the 32 ms grid: True
+2026-12-05 13:36:31 | exp2 | INFO | Tong audio re-detection (our reconstruction):
+            file  raw_duration_s  csv_duration_s  csv_n_pauses  noise_floor_p10_dB  n_pauses@20dB  trimmed_dur@20dB  n_pauses@25dB  trimmed_dur@25dB  n_pauses@30dB  trimmed_dur@30dB  n_pauses@35dB  trimmed_dur@35dB  n_pauses@40dB  trimmed_dur@40dB
+01_real_tong.wav           16.52           13.57             2              -35.63              6             13.49              5             13.50              5             13.54              2             15.44              0             16.13
+02_real_tong.wav           16.52           14.30             6              -34.51              5             12.88              7             14.21              7             14.24              1             15.87              0             16.21
+03_real_tong.wav           15.64           11.26             4              -39.86              3             10.59              4             11.17              5             11.20              1             11.23              1             14.80
+04_real_tong.wav           17.32           12.26             5              -35.41              7             12.16              7             12.19              6             12.19              2             16.27              0             16.88
+05_real_tong.wav           16.96           12.38             5              -40.13              6             12.29              6             12.30              5             12.34              5             12.37              0             15.92
+06_real_tong.wav           16.44           15.04             5              -33.82              7             14.51              8             14.93              8             14.99              0             15.81              0             16.05
+07_real_tong.wav           17.32           13.60             5              -38.17              6             13.47              6             13.50              6             13.54              4             15.34              1             16.66
+08_real_tong.wav           15.72           13.25             6              -35.12              6             11.84              6             11.89              7             13.22              2             15.15              0             15.36
+09_real_tong.wav           15.64           14.07             7              -35.74              8             11.55              8             14.03              9             14.03              2             14.56              0             15.17
+10_real_tong.wav           16.12           15.64             0              -29.32              4             12.43              4             12.45              0             15.34              0             15.84              0             15.98
+2026-12-05 13:36:31 | exp2 | INFO | Trimmed duration at 30 dB vs CSV duration: median abs diff = 0.056s (max 0.296s) -> CSV durations are consistent with a ~30 dB relative trim
+2026-12-05 13:36:31 | exp2 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e  (UNCHANGED)
+2026-12-05 13:36:31 | exp2 | INFO | END exp2_pause_zero_investigation.py
+2026-12-05 13:37:02 | exp3 | INFO | ======================================================================
+2026-12-05 13:37:02 | exp3 | INFO | START exp3_correlation_selection.py  (python 3.11.9, pandas 3.1.2, numpy 2.4.6)
+2026-12-05 13:37:02 | exp3 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e
+2026-12-05 13:37:11 | exp3 | INFO | All-feature matrix: 101 columns, 12 pairs with |r| >= 0.85
+2026-12-05 13:37:12 | exp3 | INFO | Top candidate pairs (Spearman):
+          feature_a            feature_b  r_missing_handled  r_raw_with_zeros
+spec_bandwidth_mean   spec_centroid_mean              0.891             0.891
+         lfcc2_mean  spec_bandwidth_mean             -0.857            -0.857
+         pause_mean            pause_max              0.837             0.913
+          pause_max silence_speech_ratio              0.723             0.852
+         lfcc2_mean   spec_centroid_mean             -0.708            -0.708
+          lfcc1_std           lfcc2_mean             -0.700            -0.700
+          lfcc1_std            mfcc6_std              0.692             0.692
+         lfcc2_mean            mfcc6_std             -0.629            -0.629
+         pause_mean silence_speech_ratio              0.565             0.767
+spec_bandwidth_mean               f0_std              0.541             0.541
+          lfcc1_std        syllable_rate              0.532             0.532
+          lfcc1_std  spec_bandwidth_mean              0.529             0.529
+2026-12-05 13:37:12 | exp3 | INFO | Excluded by instruction (not candidates): ['hnr_mean', 'jitter_local', 'f0_range', 'shimmer_local']
+2026-12-05 13:37:12 | exp3 | INFO | Training AUC of candidates (all clips): lfcc1_std=0.968, lfcc2_mean=0.951, mfcc6_std=0.936, spec_bandwidth_mean=0.815, syllable_rate=0.815, pause_mean=0.655, pause_max=0.632, silence_speech_ratio=0.619, spec_centroid_mean=0.755, f0_std=0.667
+2026-12-05 13:37:12 | exp3 | INFO | DROP spec_centroid_mean: r=+0.891 with spec_bandwidth_mean; lower train AUC (0.755 vs 0.815)
+2026-12-05 13:37:12 | exp3 | INFO | DROP spec_bandwidth_mean: r=-0.857 with lfcc2_mean; partner is a forced cepstral feature
+2026-12-05 13:37:12 | exp3 | INFO | FINAL selected features (8): ['lfcc1_std', 'lfcc2_mean', 'mfcc6_std', 'syllable_rate', 'pause_mean', 'pause_max', 'silence_speech_ratio', 'f0_std']
+2026-12-05 13:37:12 | exp3 | INFO | split human=devit   ai=gemini_V1: kept 9 -> dropped spec_centroid_mean(r=+0.85 w/ spec_bandwidth_mean)
+2026-12-05 13:37:12 | exp3 | INFO | split human=devit   ai=gemini_V2: kept 9 -> dropped spec_bandwidth_mean(r=-0.92 w/ lfcc2_mean)
+2026-12-05 13:37:12 | exp3 | INFO | split human=devit   ai=gemini_V3: kept 9 -> dropped spec_centroid_mean(r=+0.86 w/ spec_bandwidth_mean)
+2026-12-05 13:37:12 | exp3 | INFO | split human=devit   ai=gemini_V4: kept 10 -> dropped none
+2026-12-05 13:37:12 | exp3 | INFO | split human=devit   ai=gemini_V5: kept 9 -> dropped spec_centroid_mean(r=+0.86 w/ spec_bandwidth_mean)
+2026-12-05 13:37:12 | exp3 | INFO | split human=limhak  ai=gemini_V1: kept 7 -> dropped spec_centroid_mean(r=+0.89 w/ spec_bandwidth_mean), spec_bandwidth_mean(r=-0.85 w/ lfcc2_mean), pause_max(r=+0.85 w/ pause_mean)
+2026-12-05 13:37:12 | exp3 | INFO | split human=limhak  ai=gemini_V2: kept 9 -> dropped spec_bandwidth_mean(r=-0.91 w/ lfcc2_mean)
+2026-12-05 13:37:12 | exp3 | INFO | split human=limhak  ai=gemini_V3: kept 8 -> dropped spec_centroid_mean(r=+0.90 w/ spec_bandwidth_mean), spec_bandwidth_mean(r=-0.85 w/ lfcc2_mean)
+2026-12-05 13:37:12 | exp3 | INFO | split human=limhak  ai=gemini_V4: kept 8 -> dropped spec_centroid_mean(r=+0.89 w/ spec_bandwidth_mean), pause_max(r=+0.86 w/ pause_mean)
+2026-12-05 13:37:13 | exp3 | INFO | split human=limhak  ai=gemini_V5: kept 8 -> dropped spec_centroid_mean(r=+0.91 w/ spec_bandwidth_mean), pause_max(r=+0.85 w/ pause_mean)
+2026-12-05 13:37:13 | exp3 | INFO | split human=meng    ai=gemini_V1: kept 8 -> dropped spec_centroid_mean(r=+0.94 w/ spec_bandwidth_mean), spec_bandwidth_mean(r=-0.86 w/ lfcc2_mean)
+2026-12-05 13:37:13 | exp3 | INFO | split human=meng    ai=gemini_V2: kept 9 -> dropped spec_bandwidth_mean(r=+0.92 w/ spec_centroid_mean)
+2026-12-05 13:37:13 | exp3 | INFO | split human=meng    ai=gemini_V3: kept 8 -> dropped spec_centroid_mean(r=+0.94 w/ spec_bandwidth_mean), spec_bandwidth_mean(r=-0.86 w/ lfcc2_mean)
+2026-12-05 13:37:13 | exp3 | INFO | split human=meng    ai=gemini_V4: kept 9 -> dropped spec_bandwidth_mean(r=+0.93 w/ spec_centroid_mean)
+2026-12-05 13:37:13 | exp3 | INFO | split human=meng    ai=gemini_V5: kept 9 -> dropped spec_bandwidth_mean(r=+0.94 w/ spec_centroid_mean)
+2026-12-05 13:37:13 | exp3 | INFO | split human=tong    ai=gemini_V1: kept 8 -> dropped pause_mean(r=+0.87 w/ pause_max), spec_centroid_mean(r=+0.87 w/ spec_bandwidth_mean)
+2026-12-05 13:37:13 | exp3 | INFO | split human=tong    ai=gemini_V2: kept 9 -> dropped spec_bandwidth_mean(r=-0.90 w/ lfcc2_mean)
+2026-12-05 13:37:13 | exp3 | INFO | split human=tong    ai=gemini_V3: kept 8 -> dropped spec_centroid_mean(r=+0.88 w/ spec_bandwidth_mean), pause_mean(r=+0.86 w/ pause_max)
+2026-12-05 13:37:13 | exp3 | INFO | split human=tong    ai=gemini_V4: kept 8 -> dropped pause_mean(r=+0.88 w/ pause_max), spec_centroid_mean(r=+0.87 w/ spec_bandwidth_mean)
+2026-12-05 13:37:13 | exp3 | INFO | split human=tong    ai=gemini_V5: kept 8 -> dropped spec_centroid_mean(r=+0.88 w/ spec_bandwidth_mean), pause_mean(r=+0.88 w/ pause_max)
+2026-12-05 13:37:13 | exp3 | INFO | Selection frequency across 20 training-only selections:
+lfcc1_std               1.00
+lfcc2_mean              1.00
+mfcc6_std               1.00
+spec_bandwidth_mean     0.50
+syllable_rate           1.00
+pause_mean              0.80
+pause_max               0.85
+silence_speech_ratio    1.00
+spec_centroid_mean      0.35
+f0_std                  1.00
+2026-12-05 13:37:13 | exp3 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e  (UNCHANGED)
+2026-12-05 13:37:13 | exp3 | INFO | END exp3_correlation_selection.py
+2026-12-05 13:37:46 | exp4 | INFO | ======================================================================
+2026-12-05 13:37:46 | exp4 | INFO | START exp4_updated_model.py  (python 3.11.9, pandas 3.1.2, numpy 2.4.6)
+2026-12-05 13:37:46 | exp4 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e
+2026-12-05 13:37:46 | exp4 | INFO | updated fold human=devit   ai=gemini_V1: n_test=29 TP=6 TN=20 FP=0 FN=3 acc=0.897 bal_acc=0.833 features=9
+2026-12-05 13:37:46 | exp4 | INFO | updated fold human=devit   ai=gemini_V2: n_test=30 TP=8 TN=20 FP=0 FN=2 acc=0.933 bal_acc=0.900 features=9
+2026-12-05 13:37:46 | exp4 | INFO | updated fold human=devit   ai=gemini_V3: n_test=31 TP=11 TN=18 FP=2 FN=0 acc=0.935 bal_acc=0.950 features=9
+2026-12-05 13:37:46 | exp4 | INFO | updated fold human=devit   ai=gemini_V4: n_test=30 TP=10 TN=17 FP=3 FN=0 acc=0.900 bal_acc=0.925 features=10
+2026-12-05 13:37:46 | exp4 | INFO | updated fold human=devit   ai=gemini_V5: n_test=30 TP=9 TN=20 FP=0 FN=1 acc=0.967 bal_acc=0.950 features=9
+2026-12-05 13:37:46 | exp4 | INFO | updated fold human=limhak  ai=gemini_V1: n_test=19 TP=7 TN=8 FP=2 FN=2 acc=0.789 bal_acc=0.789 features=7
+2026-12-05 13:37:46 | exp4 | INFO | updated fold human=limhak  ai=gemini_V2: n_test=20 TP=8 TN=10 FP=0 FN=2 acc=0.900 bal_acc=0.900 features=9
+2026-12-05 13:37:46 | exp4 | INFO | updated fold human=limhak  ai=gemini_V3: n_test=21 TP=11 TN=7 FP=3 FN=0 acc=0.857 bal_acc=0.850 features=8
+2026-12-05 13:37:46 | exp4 | INFO | updated fold human=limhak  ai=gemini_V4: n_test=20 TP=10 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=8
+2026-12-05 13:37:46 | exp4 | INFO | updated fold human=limhak  ai=gemini_V5: n_test=20 TP=9 TN=10 FP=0 FN=1 acc=0.950 bal_acc=0.950 features=8
+2026-12-05 13:37:46 | exp4 | INFO | updated fold human=meng    ai=gemini_V1: n_test=19 TP=6 TN=9 FP=1 FN=3 acc=0.789 bal_acc=0.783 features=8
+2026-12-05 13:37:47 | exp4 | INFO | updated fold human=meng    ai=gemini_V2: n_test=20 TP=8 TN=8 FP=2 FN=2 acc=0.800 bal_acc=0.800 features=9
+2026-12-05 13:37:47 | exp4 | INFO | updated fold human=meng    ai=gemini_V3: n_test=21 TP=11 TN=8 FP=2 FN=0 acc=0.905 bal_acc=0.900 features=8
+2026-12-05 13:37:47 | exp4 | INFO | updated fold human=meng    ai=gemini_V4: n_test=20 TP=10 TN=8 FP=2 FN=0 acc=0.900 bal_acc=0.900 features=9
+2026-12-05 13:37:47 | exp4 | INFO | updated fold human=meng    ai=gemini_V5: n_test=20 TP=10 TN=8 FP=2 FN=0 acc=0.900 bal_acc=0.900 features=9
+2026-12-05 13:37:47 | exp4 | INFO | updated fold human=tong    ai=gemini_V1: n_test=19 TP=7 TN=10 FP=0 FN=2 acc=0.895 bal_acc=0.889 features=8
+2026-12-05 13:37:47 | exp4 | INFO | updated fold human=tong    ai=gemini_V2: n_test=20 TP=8 TN=10 FP=0 FN=2 acc=0.900 bal_acc=0.900 features=9
+2026-12-05 13:37:47 | exp4 | INFO | updated fold human=tong    ai=gemini_V3: n_test=21 TP=11 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=8
+2026-12-05 13:37:47 | exp4 | INFO | updated fold human=tong    ai=gemini_V4: n_test=20 TP=10 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=8
+2026-12-05 13:37:47 | exp4 | INFO | updated fold human=tong    ai=gemini_V5: n_test=20 TP=10 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=8
+2026-12-05 13:37:47 | exp4 | INFO | UPDATED model SPEAKER-INDEPENDENT (pooled, 450 test decisions): TP=180 TN=231 FP=19 FN=20 | Acc=0.913 Prec=0.905 Rec=0.900 F1=0.902 Spec=0.924 BalAcc=0.912
+2026-12-05 13:37:47 | exp4 | INFO | Per-split balanced accuracy: min=0.783 median=0.900 max=1.000
+2026-12-05 13:37:47 | exp4 | INFO | Accuracy per held-out speaker:
+            mean  size
+speaker               
+devit      0.950   100
+gemini_V1  0.722    36
+gemini_V2  0.800    40
+gemini_V3  1.000    44
+gemini_V4  1.000    40
+gemini_V5  0.950    40
+limhak     0.900    50
+meng       0.820    50
+tong       1.000    50
+2026-12-05 13:37:47 | exp4 | INFO | UPDATED model IN-SAMPLE (features ['lfcc1_std', 'lfcc2_mean', 'mfcc6_std', 'syllable_rate', 'pause_mean', 'pause_max', 'silence_speech_ratio', 'f0_std']): TP=41 TN=49 FP=1 FN=9 | Acc=0.900 Prec=0.976 Rec=0.820 F1=0.891 Spec=0.980 BalAcc=0.900
+2026-12-05 13:37:54 | exp4 | INFO | Model comparison:
+                                                                      model  TP  TN  FP  FN  Accuracy  Precision  Recall    F1  Specificity  Balanced_acc
+                                         Previous (10-rule vote), in-sample  48  45   5   2     0.930      0.906   0.960 0.932        0.900         0.930
+                               Previous (10-rule vote), speaker-independent 189 200  50  11     0.864      0.791   0.945 0.861        0.800         0.872
+                                                         UPDATED, in-sample  41  49   1   9     0.900      0.976   0.820 0.891        0.980         0.900
+                                               UPDATED, speaker-independent 180 231  19  20     0.913      0.905   0.900 0.902        0.924         0.912
+      S1 pruning only (pause zeros kept) [sensitivity], speaker-independent 191 205  45   9     0.880      0.809   0.955 0.876        0.820         0.888
+            S2 3 cepstral features, vote [sensitivity], speaker-independent 198 222  28   2     0.933      0.876   0.990 0.930        0.888         0.939
+                      S3 lfcc1_std alone [sensitivity], speaker-independent 185 211  39  15     0.880      0.826   0.925 0.873        0.844         0.885
+S4 logistic regression, updated features [sensitivity], speaker-independent 199 224  26   1     0.940      0.884   0.995 0.936        0.896         0.946
+ S5 updated model without pause features [sensitivity], speaker-independent 178 209  41  22     0.860      0.813   0.890 0.850        0.836         0.863
+2026-12-05 13:37:54 | exp4 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e  (UNCHANGED)
+2026-12-05 13:37:54 | exp4 | INFO | END exp4_updated_model.py
+2026-12-05 13:38:20 | run_all | INFO | run_all.py: running exp1 -> exp4
+2026-12-05 13:38:20 | exp1 | INFO | ======================================================================
+2026-12-05 13:38:20 | exp1 | INFO | START exp1_speaker_holdout.py  (python 3.11.9, pandas 3.1.2, numpy 2.4.6)
+2026-12-05 13:38:20 | exp1 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e
+2026-12-05 13:38:20 | exp1 | INFO | Speakers: devit=20, gemini_V1=9, gemini_V2=10, gemini_V3=11, gemini_V4=10, gemini_V5=10, limhak=10, meng=10, tong=10
+2026-12-05 13:38:20 | exp1 | INFO | Previous-model features (10): ['lfcc1_std', 'lfcc2_mean', 'mfcc6_std', 'spec_bandwidth_mean', 'syllable_rate', 'pause_mean', 'pause_max', 'silence_speech_ratio', 'spec_centroid_mean', 'f0_std']
+2026-12-05 13:38:20 | exp1 | INFO | Previous model IN-SAMPLE: TP=48 TN=45 FP=5 FN=2 | Acc=0.930 Prec=0.906 Rec=0.960 F1=0.932 Spec=0.900 BalAcc=0.930
+2026-12-05 13:38:20 | exp1 | INFO | prev fold human=devit   ai=gemini_V1: n_test=29 TP=6 TN=20 FP=0 FN=3 acc=0.897 bal_acc=0.833 features=10
+2026-12-05 13:38:21 | exp1 | INFO | prev fold human=devit   ai=gemini_V2: n_test=30 TP=8 TN=19 FP=1 FN=2 acc=0.900 bal_acc=0.875 features=10
+2026-12-05 13:38:21 | exp1 | INFO | prev fold human=devit   ai=gemini_V3: n_test=31 TP=10 TN=18 FP=2 FN=1 acc=0.903 bal_acc=0.905 features=10
+2026-12-05 13:38:21 | exp1 | INFO | prev fold human=devit   ai=gemini_V4: n_test=30 TP=10 TN=18 FP=2 FN=0 acc=0.933 bal_acc=0.950 features=10
+2026-12-05 13:38:21 | exp1 | INFO | prev fold human=devit   ai=gemini_V5: n_test=30 TP=10 TN=17 FP=3 FN=0 acc=0.900 bal_acc=0.925 features=10
+2026-12-05 13:38:21 | exp1 | INFO | prev fold human=limhak  ai=gemini_V1: n_test=19 TP=9 TN=7 FP=3 FN=0 acc=0.842 bal_acc=0.850 features=10
+2026-12-05 13:38:21 | exp1 | INFO | prev fold human=limhak  ai=gemini_V2: n_test=20 TP=8 TN=9 FP=1 FN=2 acc=0.850 bal_acc=0.850 features=10
+2026-12-05 13:38:21 | exp1 | INFO | prev fold human=limhak  ai=gemini_V3: n_test=21 TP=11 TN=3 FP=7 FN=0 acc=0.667 bal_acc=0.650 features=10
+2026-12-05 13:38:21 | exp1 | INFO | prev fold human=limhak  ai=gemini_V4: n_test=20 TP=10 TN=6 FP=4 FN=0 acc=0.800 bal_acc=0.800 features=10
+2026-12-05 13:38:21 | exp1 | INFO | prev fold human=limhak  ai=gemini_V5: n_test=20 TP=10 TN=7 FP=3 FN=0 acc=0.850 bal_acc=0.850 features=10
+2026-12-05 13:38:21 | exp1 | INFO | prev fold human=meng    ai=gemini_V1: n_test=19 TP=9 TN=6 FP=4 FN=0 acc=0.789 bal_acc=0.800 features=10
+2026-12-05 13:38:21 | exp1 | INFO | prev fold human=meng    ai=gemini_V2: n_test=20 TP=9 TN=6 FP=4 FN=1 acc=0.750 bal_acc=0.750 features=10
+2026-12-05 13:38:21 | exp1 | INFO | prev fold human=meng    ai=gemini_V3: n_test=21 TP=11 TN=4 FP=6 FN=0 acc=0.714 bal_acc=0.700 features=10
+2026-12-05 13:38:21 | exp1 | INFO | prev fold human=meng    ai=gemini_V4: n_test=20 TP=10 TN=5 FP=5 FN=0 acc=0.750 bal_acc=0.750 features=10
+2026-12-05 13:38:21 | exp1 | INFO | prev fold human=meng    ai=gemini_V5: n_test=20 TP=10 TN=5 FP=5 FN=0 acc=0.750 bal_acc=0.750 features=10
+2026-12-05 13:38:21 | exp1 | INFO | prev fold human=tong    ai=gemini_V1: n_test=19 TP=9 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=10
+2026-12-05 13:38:21 | exp1 | INFO | prev fold human=tong    ai=gemini_V2: n_test=20 TP=8 TN=10 FP=0 FN=2 acc=0.900 bal_acc=0.900 features=10
+2026-12-05 13:38:21 | exp1 | INFO | prev fold human=tong    ai=gemini_V3: n_test=21 TP=11 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=10
+2026-12-05 13:38:21 | exp1 | INFO | prev fold human=tong    ai=gemini_V4: n_test=20 TP=10 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=10
+2026-12-05 13:38:21 | exp1 | INFO | prev fold human=tong    ai=gemini_V5: n_test=20 TP=10 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=10
+2026-12-05 13:38:21 | exp1 | INFO | Previous model SPEAKER-INDEPENDENT (pooled over 20 splits, 450 test decisions): TP=189 TN=200 FP=50 FN=11 | Acc=0.864 Prec=0.791 Rec=0.945 F1=0.861 Spec=0.800 BalAcc=0.873
+2026-12-05 13:38:21 | exp1 | INFO | Per-split balanced accuracy: min=0.650 median=0.850 max=1.000
+2026-12-05 13:38:21 | exp1 | INFO | Accuracy per held-out speaker:
+            mean  size
+speaker               
+devit      0.920   100
+gemini_V1  0.917    36
+gemini_V2  0.825    40
+gemini_V3  0.977    44
+gemini_V4  1.000    40
+gemini_V5  1.000    40
+limhak     0.640    50
+meng       0.520    50
+tong       1.000    50
+2026-12-05 13:38:22 | exp1 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e  (UNCHANGED)
+2026-12-05 13:38:22 | exp1 | INFO | END exp1_speaker_holdout.py
+2026-12-05 13:38:22 | exp2 | INFO | ======================================================================
+2026-12-05 13:38:22 | exp2 | INFO | START exp2_pause_zero_investigation.py  (python 3.11.9, pandas 3.1.2, numpy 2.4.6)
+2026-12-05 13:38:22 | exp2 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e
+2026-12-05 13:38:22 | exp2 | INFO | pause_mean==0: 19 clips (19 human, 0 AI)
+2026-12-05 13:38:22 | exp2 | INFO | pause_mean==0 rows identical to n_pauses==0 rows: True
+2026-12-05 13:38:22 | exp2 | INFO | On those rows pause_max==0: True, silence_speech_ratio==0: True
+2026-12-05 13:38:22 | exp2 | INFO | Zero pause_mean by speaker:
+pause_mean  non_zero  zero
+speaker                   
+devit              5    15
+gemini_V1          9     0
+gemini_V2         10     0
+gemini_V3         11     0
+gemini_V4         10     0
+gemini_V5         10     0
+limhak             7     3
+meng              10     0
+tong               9     1
+2026-12-05 13:38:22 | exp2 | INFO | Zero-pause files: 10_real_tong.wav, 14_real_Limhak.wav, 15_real_Limhak.wav, 20_real_Limhak.wav, 36_real_devit.wav, 37_real_devit.wav, 38_real_devit.wav, 39_real_devit.wav, 40_real_devit.wav, 41_real_devit.wav, 42_real_devit.wav, 43_real_devit.wav, 44_real_devit.wav, 45_real_devit.wav, 46_real_devit.wav, 47_real_devit.wav, 48_real_devit.wav, 49_real_devit.wav, 50_real_devit.wav
+2026-12-05 13:38:22 | exp2 | INFO | Smallest non-zero pause_max = 0.160s; all pause_max are whole multiples of 0.032 s: True -> detector uses 32 ms frames and a minimum pause of ~0.16 s (5 frames)
+2026-12-05 13:38:22 | exp2 | INFO | Sanity: silence_speech_ratio vs total_pause/(duration-total_pause): r=0.9997, max abs diff=0.0082 -> the three pause features are computed consistently from one pause list
+2026-12-05 13:38:22 | exp2 | INFO | Human clips, zero-pause (n=19) vs has-pause (n=31):
+           feature  median_zero_pause  median_has_pause  mannwhitney_p
+      duration_sec            10.6489           12.4480         0.7190
+         mfcc1_std            77.3847           94.7431         0.0000
+         lfcc1_std            49.5485           64.0095         0.0003
+        mfcc1_mean          -228.4329         -241.8070         0.0753
+spec_centroid_mean           948.9584         1370.8721         0.1501
+     syllable_rate             3.8654            4.2357         0.0550
+2026-12-05 13:38:22 | exp2 | INFO | Human clips whose duration is NOT a multiple of 32 ms (different recording/export path): 09_real_tong.wav, 10_real_tong.wav, 11_real_Limhak.wav, 14_real_Limhak.wav, 20_real_Limhak.wav, 36_real_devit.wav, 37_real_devit.wav, 38_real_devit.wav, 39_real_devit.wav, 45_real_devit.wav, 46_real_devit.wav, 49_real_devit.wav
+2026-12-05 13:38:22 | exp2 | INFO | All AI clips on the 32 ms grid: True
+2026-12-05 13:38:23 | exp2 | INFO | Tong audio re-detection (our reconstruction):
+            file  raw_duration_s  csv_duration_s  csv_n_pauses  noise_floor_p10_dB  n_pauses@20dB  trimmed_dur@20dB  n_pauses@25dB  trimmed_dur@25dB  n_pauses@30dB  trimmed_dur@30dB  n_pauses@35dB  trimmed_dur@35dB  n_pauses@40dB  trimmed_dur@40dB
+01_real_tong.wav           16.52           13.57             2              -35.63              6             13.49              5             13.50              5             13.54              2             15.44              0             16.13
+02_real_tong.wav           16.52           14.30             6              -34.51              5             12.88              7             14.21              7             14.24              1             15.87              0             16.21
+03_real_tong.wav           15.64           11.26             4              -39.86              3             10.59              4             11.17              5             11.20              1             11.23              1             14.80
+04_real_tong.wav           17.32           12.26             5              -35.41              7             12.16              7             12.19              6             12.19              2             16.27              0             16.88
+05_real_tong.wav           16.96           12.38             5              -40.13              6             12.29              6             12.30              5             12.34              5             12.37              0             15.92
+06_real_tong.wav           16.44           15.04             5              -33.82              7             14.51              8             14.93              8             14.99              0             15.81              0             16.05
+07_real_tong.wav           17.32           13.60             5              -38.17              6             13.47              6             13.50              6             13.54              4             15.34              1             16.66
+08_real_tong.wav           15.72           13.25             6              -35.12              6             11.84              6             11.89              7             13.22              2             15.15              0             15.36
+09_real_tong.wav           15.64           14.07             7              -35.74              8             11.55              8             14.03              9             14.03              2             14.56              0             15.17
+10_real_tong.wav           16.12           15.64             0              -29.32              4             12.43              4             12.45              0             15.34              0             15.84              0             15.98
+2026-12-05 13:38:23 | exp2 | INFO | Trimmed duration at 30 dB vs CSV duration: median abs diff = 0.056s (max 0.296s) -> CSV durations are consistent with a ~30 dB relative trim
+2026-12-05 13:38:23 | exp2 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e  (UNCHANGED)
+2026-12-05 13:38:23 | exp2 | INFO | END exp2_pause_zero_investigation.py
+2026-12-05 13:38:23 | exp3 | INFO | ======================================================================
+2026-12-05 13:38:23 | exp3 | INFO | START exp3_correlation_selection.py  (python 3.11.9, pandas 3.1.2, numpy 2.4.6)
+2026-12-05 13:38:23 | exp3 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e
+2026-12-05 13:38:33 | exp3 | INFO | All-feature matrix: 101 columns, 12 pairs with |r| >= 0.85
+2026-12-05 13:38:34 | exp3 | INFO | Top candidate pairs (Spearman):
+          feature_a            feature_b  r_missing_handled  r_raw_with_zeros
+spec_bandwidth_mean   spec_centroid_mean              0.891             0.891
+         lfcc2_mean  spec_bandwidth_mean             -0.857            -0.857
+         pause_mean            pause_max              0.837             0.913
+          pause_max silence_speech_ratio              0.723             0.852
+         lfcc2_mean   spec_centroid_mean             -0.708            -0.708
+          lfcc1_std           lfcc2_mean             -0.700            -0.700
+          lfcc1_std            mfcc6_std              0.692             0.692
+         lfcc2_mean            mfcc6_std             -0.629            -0.629
+         pause_mean silence_speech_ratio              0.565             0.767
+spec_bandwidth_mean               f0_std              0.541             0.541
+          lfcc1_std        syllable_rate              0.532             0.532
+          lfcc1_std  spec_bandwidth_mean              0.529             0.529
+2026-12-05 13:38:34 | exp3 | INFO | Excluded by instruction (not candidates): ['hnr_mean', 'jitter_local', 'f0_range', 'shimmer_local']
+2026-12-05 13:38:34 | exp3 | INFO | Training AUC of candidates (all clips): lfcc1_std=0.968, lfcc2_mean=0.951, mfcc6_std=0.936, spec_bandwidth_mean=0.815, syllable_rate=0.815, pause_mean=0.655, pause_max=0.632, silence_speech_ratio=0.619, spec_centroid_mean=0.755, f0_std=0.667
+2026-12-05 13:38:34 | exp3 | INFO | DROP spec_centroid_mean: r=+0.891 with spec_bandwidth_mean; lower train AUC (0.755 vs 0.815)
+2026-12-05 13:38:34 | exp3 | INFO | DROP spec_bandwidth_mean: r=-0.857 with lfcc2_mean; partner is a forced cepstral feature
+2026-12-05 13:38:34 | exp3 | INFO | FINAL selected features (8): ['lfcc1_std', 'lfcc2_mean', 'mfcc6_std', 'syllable_rate', 'pause_mean', 'pause_max', 'silence_speech_ratio', 'f0_std']
+2026-12-05 13:38:34 | exp3 | INFO | split human=devit   ai=gemini_V1: kept 9 -> dropped spec_centroid_mean(r=+0.85 w/ spec_bandwidth_mean)
+2026-12-05 13:38:34 | exp3 | INFO | split human=devit   ai=gemini_V2: kept 9 -> dropped spec_bandwidth_mean(r=-0.92 w/ lfcc2_mean)
+2026-12-05 13:38:34 | exp3 | INFO | split human=devit   ai=gemini_V3: kept 9 -> dropped spec_centroid_mean(r=+0.86 w/ spec_bandwidth_mean)
+2026-12-05 13:38:34 | exp3 | INFO | split human=devit   ai=gemini_V4: kept 10 -> dropped none
+2026-12-05 13:38:34 | exp3 | INFO | split human=devit   ai=gemini_V5: kept 9 -> dropped spec_centroid_mean(r=+0.86 w/ spec_bandwidth_mean)
+2026-12-05 13:38:34 | exp3 | INFO | split human=limhak  ai=gemini_V1: kept 7 -> dropped spec_centroid_mean(r=+0.89 w/ spec_bandwidth_mean), spec_bandwidth_mean(r=-0.85 w/ lfcc2_mean), pause_max(r=+0.85 w/ pause_mean)
+2026-12-05 13:38:34 | exp3 | INFO | split human=limhak  ai=gemini_V2: kept 9 -> dropped spec_bandwidth_mean(r=-0.91 w/ lfcc2_mean)
+2026-12-05 13:38:34 | exp3 | INFO | split human=limhak  ai=gemini_V3: kept 8 -> dropped spec_centroid_mean(r=+0.90 w/ spec_bandwidth_mean), spec_bandwidth_mean(r=-0.85 w/ lfcc2_mean)
+2026-12-05 13:38:34 | exp3 | INFO | split human=limhak  ai=gemini_V4: kept 8 -> dropped spec_centroid_mean(r=+0.89 w/ spec_bandwidth_mean), pause_max(r=+0.86 w/ pause_mean)
+2026-12-05 13:38:35 | exp3 | INFO | split human=limhak  ai=gemini_V5: kept 8 -> dropped spec_centroid_mean(r=+0.91 w/ spec_bandwidth_mean), pause_max(r=+0.85 w/ pause_mean)
+2026-12-05 13:38:35 | exp3 | INFO | split human=meng    ai=gemini_V1: kept 8 -> dropped spec_centroid_mean(r=+0.94 w/ spec_bandwidth_mean), spec_bandwidth_mean(r=-0.86 w/ lfcc2_mean)
+2026-12-05 13:38:35 | exp3 | INFO | split human=meng    ai=gemini_V2: kept 9 -> dropped spec_bandwidth_mean(r=+0.92 w/ spec_centroid_mean)
+2026-12-05 13:38:35 | exp3 | INFO | split human=meng    ai=gemini_V3: kept 8 -> dropped spec_centroid_mean(r=+0.94 w/ spec_bandwidth_mean), spec_bandwidth_mean(r=-0.86 w/ lfcc2_mean)
+2026-12-05 13:38:35 | exp3 | INFO | split human=meng    ai=gemini_V4: kept 9 -> dropped spec_bandwidth_mean(r=+0.93 w/ spec_centroid_mean)
+2026-12-05 13:38:35 | exp3 | INFO | split human=meng    ai=gemini_V5: kept 9 -> dropped spec_bandwidth_mean(r=+0.94 w/ spec_centroid_mean)
+2026-12-05 13:38:35 | exp3 | INFO | split human=tong    ai=gemini_V1: kept 8 -> dropped pause_mean(r=+0.87 w/ pause_max), spec_centroid_mean(r=+0.87 w/ spec_bandwidth_mean)
+2026-12-05 13:38:35 | exp3 | INFO | split human=tong    ai=gemini_V2: kept 9 -> dropped spec_bandwidth_mean(r=-0.90 w/ lfcc2_mean)
+2026-12-05 13:38:35 | exp3 | INFO | split human=tong    ai=gemini_V3: kept 8 -> dropped spec_centroid_mean(r=+0.88 w/ spec_bandwidth_mean), pause_mean(r=+0.86 w/ pause_max)
+2026-12-05 13:38:35 | exp3 | INFO | split human=tong    ai=gemini_V4: kept 8 -> dropped pause_mean(r=+0.88 w/ pause_max), spec_centroid_mean(r=+0.87 w/ spec_bandwidth_mean)
+2026-12-05 13:38:35 | exp3 | INFO | split human=tong    ai=gemini_V5: kept 8 -> dropped spec_centroid_mean(r=+0.88 w/ spec_bandwidth_mean), pause_mean(r=+0.88 w/ pause_max)
+2026-12-05 13:38:35 | exp3 | INFO | Selection frequency across 20 training-only selections:
+lfcc1_std               1.00
+lfcc2_mean              1.00
+mfcc6_std               1.00
+spec_bandwidth_mean     0.50
+syllable_rate           1.00
+pause_mean              0.80
+pause_max               0.85
+silence_speech_ratio    1.00
+spec_centroid_mean      0.35
+f0_std                  1.00
+2026-12-05 13:38:35 | exp3 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e  (UNCHANGED)
+2026-12-05 13:38:35 | exp3 | INFO | END exp3_correlation_selection.py
+2026-12-05 13:38:35 | exp4 | INFO | ======================================================================
+2026-12-05 13:38:35 | exp4 | INFO | START exp4_updated_model.py  (python 3.11.9, pandas 3.1.2, numpy 2.4.6)
+2026-12-05 13:38:35 | exp4 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e
+2026-12-05 13:38:35 | exp4 | INFO | updated fold human=devit   ai=gemini_V1: n_test=29 TP=6 TN=20 FP=0 FN=3 acc=0.897 bal_acc=0.833 features=9
+2026-12-05 13:38:35 | exp4 | INFO | updated fold human=devit   ai=gemini_V2: n_test=30 TP=8 TN=20 FP=0 FN=2 acc=0.933 bal_acc=0.900 features=9
+2026-12-05 13:38:36 | exp4 | INFO | updated fold human=devit   ai=gemini_V3: n_test=31 TP=11 TN=18 FP=2 FN=0 acc=0.935 bal_acc=0.950 features=9
+2026-12-05 13:38:36 | exp4 | INFO | updated fold human=devit   ai=gemini_V4: n_test=30 TP=10 TN=17 FP=3 FN=0 acc=0.900 bal_acc=0.925 features=10
+2026-12-05 13:38:36 | exp4 | INFO | updated fold human=devit   ai=gemini_V5: n_test=30 TP=9 TN=20 FP=0 FN=1 acc=0.967 bal_acc=0.950 features=9
+2026-12-05 13:38:36 | exp4 | INFO | updated fold human=limhak  ai=gemini_V1: n_test=19 TP=7 TN=8 FP=2 FN=2 acc=0.789 bal_acc=0.789 features=7
+2026-12-05 13:38:36 | exp4 | INFO | updated fold human=limhak  ai=gemini_V2: n_test=20 TP=8 TN=10 FP=0 FN=2 acc=0.900 bal_acc=0.900 features=9
+2026-12-05 13:38:36 | exp4 | INFO | updated fold human=limhak  ai=gemini_V3: n_test=21 TP=11 TN=7 FP=3 FN=0 acc=0.857 bal_acc=0.850 features=8
+2026-12-05 13:38:36 | exp4 | INFO | updated fold human=limhak  ai=gemini_V4: n_test=20 TP=10 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=8
+2026-12-05 13:38:36 | exp4 | INFO | updated fold human=limhak  ai=gemini_V5: n_test=20 TP=9 TN=10 FP=0 FN=1 acc=0.950 bal_acc=0.950 features=8
+2026-12-05 13:38:36 | exp4 | INFO | updated fold human=meng    ai=gemini_V1: n_test=19 TP=6 TN=9 FP=1 FN=3 acc=0.789 bal_acc=0.783 features=8
+2026-12-05 13:38:37 | exp4 | INFO | updated fold human=meng    ai=gemini_V2: n_test=20 TP=8 TN=8 FP=2 FN=2 acc=0.800 bal_acc=0.800 features=9
+2026-12-05 13:38:37 | exp4 | INFO | updated fold human=meng    ai=gemini_V3: n_test=21 TP=11 TN=8 FP=2 FN=0 acc=0.905 bal_acc=0.900 features=8
+2026-12-05 13:38:37 | exp4 | INFO | updated fold human=meng    ai=gemini_V4: n_test=20 TP=10 TN=8 FP=2 FN=0 acc=0.900 bal_acc=0.900 features=9
+2026-12-05 13:38:37 | exp4 | INFO | updated fold human=meng    ai=gemini_V5: n_test=20 TP=10 TN=8 FP=2 FN=0 acc=0.900 bal_acc=0.900 features=9
+2026-12-05 13:38:37 | exp4 | INFO | updated fold human=tong    ai=gemini_V1: n_test=19 TP=7 TN=10 FP=0 FN=2 acc=0.895 bal_acc=0.889 features=8
+2026-12-05 13:38:37 | exp4 | INFO | updated fold human=tong    ai=gemini_V2: n_test=20 TP=8 TN=10 FP=0 FN=2 acc=0.900 bal_acc=0.900 features=9
+2026-12-05 13:38:37 | exp4 | INFO | updated fold human=tong    ai=gemini_V3: n_test=21 TP=11 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=8
+2026-12-05 13:38:37 | exp4 | INFO | updated fold human=tong    ai=gemini_V4: n_test=20 TP=10 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=8
+2026-12-05 13:38:37 | exp4 | INFO | updated fold human=tong    ai=gemini_V5: n_test=20 TP=10 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=8
+2026-12-05 13:38:37 | exp4 | INFO | UPDATED model SPEAKER-INDEPENDENT (pooled, 450 test decisions): TP=180 TN=231 FP=19 FN=20 | Acc=0.913 Prec=0.905 Rec=0.900 F1=0.902 Spec=0.924 BalAcc=0.912
+2026-12-05 13:38:37 | exp4 | INFO | Per-split balanced accuracy: min=0.783 median=0.900 max=1.000
+2026-12-05 13:38:37 | exp4 | INFO | Accuracy per held-out speaker:
+            mean  size
+speaker               
+devit      0.950   100
+gemini_V1  0.722    36
+gemini_V2  0.800    40
+gemini_V3  1.000    44
+gemini_V4  1.000    40
+gemini_V5  0.950    40
+limhak     0.900    50
+meng       0.820    50
+tong       1.000    50
+2026-12-05 13:38:37 | exp4 | INFO | UPDATED model IN-SAMPLE (features ['lfcc1_std', 'lfcc2_mean', 'mfcc6_std', 'syllable_rate', 'pause_mean', 'pause_max', 'silence_speech_ratio', 'f0_std']): TP=41 TN=49 FP=1 FN=9 | Acc=0.900 Prec=0.976 Rec=0.820 F1=0.891 Spec=0.980 BalAcc=0.900
+2026-12-05 13:38:45 | exp4 | INFO | Model comparison:
+                                                                      model  TP  TN  FP  FN  Accuracy  Precision  Recall    F1  Specificity  Balanced_acc
+                                         Previous (10-rule vote), in-sample  48  45   5   2     0.930      0.906   0.960 0.932        0.900         0.930
+                               Previous (10-rule vote), speaker-independent 189 200  50  11     0.864      0.791   0.945 0.861        0.800         0.872
+                                                         UPDATED, in-sample  41  49   1   9     0.900      0.976   0.820 0.891        0.980         0.900
+                                               UPDATED, speaker-independent 180 231  19  20     0.913      0.905   0.900 0.902        0.924         0.912
+      S1 pruning only (pause zeros kept) [sensitivity], speaker-independent 191 205  45   9     0.880      0.809   0.955 0.876        0.820         0.888
+            S2 3 cepstral features, vote [sensitivity], speaker-independent 198 222  28   2     0.933      0.876   0.990 0.930        0.888         0.939
+                      S3 lfcc1_std alone [sensitivity], speaker-independent 185 211  39  15     0.880      0.826   0.925 0.873        0.844         0.885
+S4 logistic regression, updated features [sensitivity], speaker-independent 199 224  26   1     0.940      0.884   0.995 0.936        0.896         0.946
+ S5 updated model without pause features [sensitivity], speaker-independent 178 209  41  22     0.860      0.813   0.890 0.850        0.836         0.863
+2026-12-05 13:38:45 | exp4 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e  (UNCHANGED)
+2026-12-05 13:38:45 | exp4 | INFO | END exp4_updated_model.py
+2026-12-05 13:38:46 | run_all | INFO | run_all.py: finished; figures and CSVs in outputs/
+2026-12-05 13:39:23 | run_all | INFO | run_all.py: running exp1 -> exp4
+2026-12-05 13:39:23 | exp1 | INFO | ======================================================================
+2026-12-05 13:39:23 | exp1 | INFO | START exp1_speaker_holdout.py  (python 3.11.9, pandas 3.1.2, numpy 2.4.6)
+2026-12-05 13:39:23 | exp1 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e
+2026-12-05 13:39:23 | exp1 | INFO | Speakers: devit=20, gemini_V1=9, gemini_V2=10, gemini_V3=11, gemini_V4=10, gemini_V5=10, limhak=10, meng=10, tong=10
+2026-12-05 13:39:23 | exp1 | INFO | Previous-model features (10): ['lfcc1_std', 'lfcc2_mean', 'mfcc6_std', 'spec_bandwidth_mean', 'syllable_rate', 'pause_mean', 'pause_max', 'silence_speech_ratio', 'spec_centroid_mean', 'f0_std']
+2026-12-05 13:39:23 | exp1 | INFO | Previous model IN-SAMPLE: TP=48 TN=45 FP=5 FN=2 | Acc=0.930 Prec=0.906 Rec=0.960 F1=0.932 Spec=0.900 BalAcc=0.930
+2026-12-05 13:39:23 | exp1 | INFO | prev fold human=devit   ai=gemini_V1: n_test=29 TP=6 TN=20 FP=0 FN=3 acc=0.897 bal_acc=0.833 features=10
+2026-12-05 13:39:23 | exp1 | INFO | prev fold human=devit   ai=gemini_V2: n_test=30 TP=8 TN=19 FP=1 FN=2 acc=0.900 bal_acc=0.875 features=10
+2026-12-05 13:39:23 | exp1 | INFO | prev fold human=devit   ai=gemini_V3: n_test=31 TP=10 TN=18 FP=2 FN=1 acc=0.903 bal_acc=0.905 features=10
+2026-12-05 13:39:23 | exp1 | INFO | prev fold human=devit   ai=gemini_V4: n_test=30 TP=10 TN=18 FP=2 FN=0 acc=0.933 bal_acc=0.950 features=10
+2026-12-05 13:39:23 | exp1 | INFO | prev fold human=devit   ai=gemini_V5: n_test=30 TP=10 TN=17 FP=3 FN=0 acc=0.900 bal_acc=0.925 features=10
+2026-12-05 13:39:23 | exp1 | INFO | prev fold human=limhak  ai=gemini_V1: n_test=19 TP=9 TN=7 FP=3 FN=0 acc=0.842 bal_acc=0.850 features=10
+2026-12-05 13:39:24 | exp1 | INFO | prev fold human=limhak  ai=gemini_V2: n_test=20 TP=8 TN=9 FP=1 FN=2 acc=0.850 bal_acc=0.850 features=10
+2026-12-05 13:39:24 | exp1 | INFO | prev fold human=limhak  ai=gemini_V3: n_test=21 TP=11 TN=3 FP=7 FN=0 acc=0.667 bal_acc=0.650 features=10
+2026-12-05 13:39:24 | exp1 | INFO | prev fold human=limhak  ai=gemini_V4: n_test=20 TP=10 TN=6 FP=4 FN=0 acc=0.800 bal_acc=0.800 features=10
+2026-12-05 13:39:24 | exp1 | INFO | prev fold human=limhak  ai=gemini_V5: n_test=20 TP=10 TN=7 FP=3 FN=0 acc=0.850 bal_acc=0.850 features=10
+2026-12-05 13:39:24 | exp1 | INFO | prev fold human=meng    ai=gemini_V1: n_test=19 TP=9 TN=6 FP=4 FN=0 acc=0.789 bal_acc=0.800 features=10
+2026-12-05 13:39:24 | exp1 | INFO | prev fold human=meng    ai=gemini_V2: n_test=20 TP=9 TN=6 FP=4 FN=1 acc=0.750 bal_acc=0.750 features=10
+2026-12-05 13:39:24 | exp1 | INFO | prev fold human=meng    ai=gemini_V3: n_test=21 TP=11 TN=4 FP=6 FN=0 acc=0.714 bal_acc=0.700 features=10
+2026-12-05 13:39:24 | exp1 | INFO | prev fold human=meng    ai=gemini_V4: n_test=20 TP=10 TN=5 FP=5 FN=0 acc=0.750 bal_acc=0.750 features=10
+2026-12-05 13:39:24 | exp1 | INFO | prev fold human=meng    ai=gemini_V5: n_test=20 TP=10 TN=5 FP=5 FN=0 acc=0.750 bal_acc=0.750 features=10
+2026-12-05 13:39:24 | exp1 | INFO | prev fold human=tong    ai=gemini_V1: n_test=19 TP=9 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=10
+2026-12-05 13:39:24 | exp1 | INFO | prev fold human=tong    ai=gemini_V2: n_test=20 TP=8 TN=10 FP=0 FN=2 acc=0.900 bal_acc=0.900 features=10
+2026-12-05 13:39:24 | exp1 | INFO | prev fold human=tong    ai=gemini_V3: n_test=21 TP=11 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=10
+2026-12-05 13:39:24 | exp1 | INFO | prev fold human=tong    ai=gemini_V4: n_test=20 TP=10 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=10
+2026-12-05 13:39:24 | exp1 | INFO | prev fold human=tong    ai=gemini_V5: n_test=20 TP=10 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=10
+2026-12-05 13:39:24 | exp1 | INFO | Previous model SPEAKER-INDEPENDENT (pooled over 20 splits, 450 test decisions): TP=189 TN=200 FP=50 FN=11 | Acc=0.864 Prec=0.791 Rec=0.945 F1=0.861 Spec=0.800 BalAcc=0.873
+2026-12-05 13:39:24 | exp1 | INFO | Per-split balanced accuracy: min=0.650 median=0.850 max=1.000
+2026-12-05 13:39:24 | exp1 | INFO | Accuracy per held-out speaker:
+            mean  size
+speaker               
+devit      0.920   100
+gemini_V1  0.917    36
+gemini_V2  0.825    40
+gemini_V3  0.977    44
+gemini_V4  1.000    40
+gemini_V5  1.000    40
+limhak     0.640    50
+meng       0.520    50
+tong       1.000    50
+2026-12-05 13:39:25 | exp1 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e  (UNCHANGED)
+2026-12-05 13:39:25 | exp1 | INFO | END exp1_speaker_holdout.py
+2026-12-05 13:39:25 | exp2 | INFO | ======================================================================
+2026-12-05 13:39:25 | exp2 | INFO | START exp2_pause_zero_investigation.py  (python 3.11.9, pandas 3.1.2, numpy 2.4.6)
+2026-12-05 13:39:25 | exp2 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e
+2026-12-05 13:39:25 | exp2 | INFO | pause_mean==0: 19 clips (19 human, 0 AI)
+2026-12-05 13:39:25 | exp2 | INFO | pause_mean==0 rows identical to n_pauses==0 rows: True
+2026-12-05 13:39:25 | exp2 | INFO | On those rows pause_max==0: True, silence_speech_ratio==0: True
+2026-12-05 13:39:25 | exp2 | INFO | Zero pause_mean by speaker:
+pause_mean  non_zero  zero
+speaker                   
+devit              5    15
+gemini_V1          9     0
+gemini_V2         10     0
+gemini_V3         11     0
+gemini_V4         10     0
+gemini_V5         10     0
+limhak             7     3
+meng              10     0
+tong               9     1
+2026-12-05 13:39:25 | exp2 | INFO | Zero-pause files: 10_real_tong.wav, 14_real_Limhak.wav, 15_real_Limhak.wav, 20_real_Limhak.wav, 36_real_devit.wav, 37_real_devit.wav, 38_real_devit.wav, 39_real_devit.wav, 40_real_devit.wav, 41_real_devit.wav, 42_real_devit.wav, 43_real_devit.wav, 44_real_devit.wav, 45_real_devit.wav, 46_real_devit.wav, 47_real_devit.wav, 48_real_devit.wav, 49_real_devit.wav, 50_real_devit.wav
+2026-12-05 13:39:25 | exp2 | INFO | Smallest non-zero pause_max = 0.160s; all pause_max are whole multiples of 0.032 s: True -> detector uses 32 ms frames and a minimum pause of ~0.16 s (5 frames)
+2026-12-05 13:39:25 | exp2 | INFO | Sanity: silence_speech_ratio vs total_pause/(duration-total_pause): r=0.9997, max abs diff=0.0082 -> the three pause features are computed consistently from one pause list
+2026-12-05 13:39:25 | exp2 | INFO | Human clips, zero-pause (n=19) vs has-pause (n=31):
+           feature  median_zero_pause  median_has_pause  mannwhitney_p
+      duration_sec            10.6489           12.4480         0.7190
+         mfcc1_std            77.3847           94.7431         0.0000
+         lfcc1_std            49.5485           64.0095         0.0003
+        mfcc1_mean          -228.4329         -241.8070         0.0753
+spec_centroid_mean           948.9584         1370.8721         0.1501
+     syllable_rate             3.8654            4.2357         0.0550
+2026-12-05 13:39:25 | exp2 | INFO | Human clips whose duration is NOT a multiple of 32 ms (different recording/export path): 09_real_tong.wav, 10_real_tong.wav, 11_real_Limhak.wav, 14_real_Limhak.wav, 20_real_Limhak.wav, 36_real_devit.wav, 37_real_devit.wav, 38_real_devit.wav, 39_real_devit.wav, 45_real_devit.wav, 46_real_devit.wav, 49_real_devit.wav
+2026-12-05 13:39:25 | exp2 | INFO | All AI clips on the 32 ms grid: True
+2026-12-05 13:39:25 | exp2 | INFO | Tong audio re-detection (our reconstruction):
+            file  raw_duration_s  csv_duration_s  csv_n_pauses  noise_floor_p10_dB  n_pauses@20dB  trimmed_dur@20dB  n_pauses@25dB  trimmed_dur@25dB  n_pauses@30dB  trimmed_dur@30dB  n_pauses@35dB  trimmed_dur@35dB  n_pauses@40dB  trimmed_dur@40dB
+01_real_tong.wav           16.52           13.57             2              -35.63              6             13.49              5             13.50              5             13.54              2             15.44              0             16.13
+02_real_tong.wav           16.52           14.30             6              -34.51              5             12.88              7             14.21              7             14.24              1             15.87              0             16.21
+03_real_tong.wav           15.64           11.26             4              -39.86              3             10.59              4             11.17              5             11.20              1             11.23              1             14.80
+04_real_tong.wav           17.32           12.26             5              -35.41              7             12.16              7             12.19              6             12.19              2             16.27              0             16.88
+05_real_tong.wav           16.96           12.38             5              -40.13              6             12.29              6             12.30              5             12.34              5             12.37              0             15.92
+06_real_tong.wav           16.44           15.04             5              -33.82              7             14.51              8             14.93              8             14.99              0             15.81              0             16.05
+07_real_tong.wav           17.32           13.60             5              -38.17              6             13.47              6             13.50              6             13.54              4             15.34              1             16.66
+08_real_tong.wav           15.72           13.25             6              -35.12              6             11.84              6             11.89              7             13.22              2             15.15              0             15.36
+09_real_tong.wav           15.64           14.07             7              -35.74              8             11.55              8             14.03              9             14.03              2             14.56              0             15.17
+10_real_tong.wav           16.12           15.64             0              -29.32              4             12.43              4             12.45              0             15.34              0             15.84              0             15.98
+2026-12-05 13:39:25 | exp2 | INFO | Trimmed duration at 30 dB vs CSV duration: median abs diff = 0.056s (max 0.296s) -> CSV durations are consistent with a ~30 dB relative trim
+2026-12-05 13:39:26 | exp2 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e  (UNCHANGED)
+2026-12-05 13:39:26 | exp2 | INFO | END exp2_pause_zero_investigation.py
+2026-12-05 13:39:26 | exp3 | INFO | ======================================================================
+2026-12-05 13:39:26 | exp3 | INFO | START exp3_correlation_selection.py  (python 3.11.9, pandas 3.1.2, numpy 2.4.6)
+2026-12-05 13:39:26 | exp3 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e
+2026-12-05 13:39:34 | exp3 | INFO | All-feature matrix: 101 columns, 12 pairs with |r| >= 0.85
+2026-12-05 13:39:35 | exp3 | INFO | Top candidate pairs (Spearman):
+          feature_a            feature_b  r_missing_handled  r_raw_with_zeros
+spec_bandwidth_mean   spec_centroid_mean              0.891             0.891
+         lfcc2_mean  spec_bandwidth_mean             -0.857            -0.857
+         pause_mean            pause_max              0.837             0.913
+          pause_max silence_speech_ratio              0.723             0.852
+         lfcc2_mean   spec_centroid_mean             -0.708            -0.708
+          lfcc1_std           lfcc2_mean             -0.700            -0.700
+          lfcc1_std            mfcc6_std              0.692             0.692
+         lfcc2_mean            mfcc6_std             -0.629            -0.629
+         pause_mean silence_speech_ratio              0.565             0.767
+spec_bandwidth_mean               f0_std              0.541             0.541
+          lfcc1_std        syllable_rate              0.532             0.532
+          lfcc1_std  spec_bandwidth_mean              0.529             0.529
+2026-12-05 13:39:35 | exp3 | INFO | Excluded by instruction (not candidates): ['hnr_mean', 'jitter_local', 'f0_range', 'shimmer_local']
+2026-12-05 13:39:35 | exp3 | INFO | Training AUC of candidates (all clips): lfcc1_std=0.968, lfcc2_mean=0.951, mfcc6_std=0.936, spec_bandwidth_mean=0.815, syllable_rate=0.815, pause_mean=0.655, pause_max=0.632, silence_speech_ratio=0.619, spec_centroid_mean=0.755, f0_std=0.667
+2026-12-05 13:39:35 | exp3 | INFO | DROP spec_centroid_mean: r=+0.891 with spec_bandwidth_mean; lower train AUC (0.755 vs 0.815)
+2026-12-05 13:39:35 | exp3 | INFO | DROP spec_bandwidth_mean: r=-0.857 with lfcc2_mean; partner is a forced cepstral feature
+2026-12-05 13:39:35 | exp3 | INFO | FINAL selected features (8): ['lfcc1_std', 'lfcc2_mean', 'mfcc6_std', 'syllable_rate', 'pause_mean', 'pause_max', 'silence_speech_ratio', 'f0_std']
+2026-12-05 13:39:35 | exp3 | INFO | split human=devit   ai=gemini_V1: kept 9 -> dropped spec_centroid_mean(r=+0.85 w/ spec_bandwidth_mean)
+2026-12-05 13:39:35 | exp3 | INFO | split human=devit   ai=gemini_V2: kept 9 -> dropped spec_bandwidth_mean(r=-0.92 w/ lfcc2_mean)
+2026-12-05 13:39:35 | exp3 | INFO | split human=devit   ai=gemini_V3: kept 9 -> dropped spec_centroid_mean(r=+0.86 w/ spec_bandwidth_mean)
+2026-12-05 13:39:35 | exp3 | INFO | split human=devit   ai=gemini_V4: kept 10 -> dropped none
+2026-12-05 13:39:35 | exp3 | INFO | split human=devit   ai=gemini_V5: kept 9 -> dropped spec_centroid_mean(r=+0.86 w/ spec_bandwidth_mean)
+2026-12-05 13:39:36 | exp3 | INFO | split human=limhak  ai=gemini_V1: kept 7 -> dropped spec_centroid_mean(r=+0.89 w/ spec_bandwidth_mean), spec_bandwidth_mean(r=-0.85 w/ lfcc2_mean), pause_max(r=+0.85 w/ pause_mean)
+2026-12-05 13:39:36 | exp3 | INFO | split human=limhak  ai=gemini_V2: kept 9 -> dropped spec_bandwidth_mean(r=-0.91 w/ lfcc2_mean)
+2026-12-05 13:39:36 | exp3 | INFO | split human=limhak  ai=gemini_V3: kept 8 -> dropped spec_centroid_mean(r=+0.90 w/ spec_bandwidth_mean), spec_bandwidth_mean(r=-0.85 w/ lfcc2_mean)
+2026-12-05 13:39:36 | exp3 | INFO | split human=limhak  ai=gemini_V4: kept 8 -> dropped spec_centroid_mean(r=+0.89 w/ spec_bandwidth_mean), pause_max(r=+0.86 w/ pause_mean)
+2026-12-05 13:39:36 | exp3 | INFO | split human=limhak  ai=gemini_V5: kept 8 -> dropped spec_centroid_mean(r=+0.91 w/ spec_bandwidth_mean), pause_max(r=+0.85 w/ pause_mean)
+2026-12-05 13:39:36 | exp3 | INFO | split human=meng    ai=gemini_V1: kept 8 -> dropped spec_centroid_mean(r=+0.94 w/ spec_bandwidth_mean), spec_bandwidth_mean(r=-0.86 w/ lfcc2_mean)
+2026-12-05 13:39:36 | exp3 | INFO | split human=meng    ai=gemini_V2: kept 9 -> dropped spec_bandwidth_mean(r=+0.92 w/ spec_centroid_mean)
+2026-12-05 13:39:36 | exp3 | INFO | split human=meng    ai=gemini_V3: kept 8 -> dropped spec_centroid_mean(r=+0.94 w/ spec_bandwidth_mean), spec_bandwidth_mean(r=-0.86 w/ lfcc2_mean)
+2026-12-05 13:39:36 | exp3 | INFO | split human=meng    ai=gemini_V4: kept 9 -> dropped spec_bandwidth_mean(r=+0.93 w/ spec_centroid_mean)
+2026-12-05 13:39:36 | exp3 | INFO | split human=meng    ai=gemini_V5: kept 9 -> dropped spec_bandwidth_mean(r=+0.94 w/ spec_centroid_mean)
+2026-12-05 13:39:36 | exp3 | INFO | split human=tong    ai=gemini_V1: kept 8 -> dropped pause_mean(r=+0.87 w/ pause_max), spec_centroid_mean(r=+0.87 w/ spec_bandwidth_mean)
+2026-12-05 13:39:36 | exp3 | INFO | split human=tong    ai=gemini_V2: kept 9 -> dropped spec_bandwidth_mean(r=-0.90 w/ lfcc2_mean)
+2026-12-05 13:39:36 | exp3 | INFO | split human=tong    ai=gemini_V3: kept 8 -> dropped spec_centroid_mean(r=+0.88 w/ spec_bandwidth_mean), pause_mean(r=+0.86 w/ pause_max)
+2026-12-05 13:39:36 | exp3 | INFO | split human=tong    ai=gemini_V4: kept 8 -> dropped pause_mean(r=+0.88 w/ pause_max), spec_centroid_mean(r=+0.87 w/ spec_bandwidth_mean)
+2026-12-05 13:39:36 | exp3 | INFO | split human=tong    ai=gemini_V5: kept 8 -> dropped spec_centroid_mean(r=+0.88 w/ spec_bandwidth_mean), pause_mean(r=+0.88 w/ pause_max)
+2026-12-05 13:39:36 | exp3 | INFO | Selection frequency across 20 training-only selections:
+lfcc1_std               1.00
+lfcc2_mean              1.00
+mfcc6_std               1.00
+spec_bandwidth_mean     0.50
+syllable_rate           1.00
+pause_mean              0.80
+pause_max               0.85
+silence_speech_ratio    1.00
+spec_centroid_mean      0.35
+f0_std                  1.00
+2026-12-05 13:39:36 | exp3 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e  (UNCHANGED)
+2026-12-05 13:39:36 | exp3 | INFO | END exp3_correlation_selection.py
+2026-12-05 13:39:36 | exp4 | INFO | ======================================================================
+2026-12-05 13:39:36 | exp4 | INFO | START exp4_updated_model.py  (python 3.11.9, pandas 3.1.2, numpy 2.4.6)
+2026-12-05 13:39:36 | exp4 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e
+2026-12-05 13:39:36 | exp4 | INFO | updated fold human=devit   ai=gemini_V1: n_test=29 TP=6 TN=20 FP=0 FN=3 acc=0.897 bal_acc=0.833 features=9
+2026-12-05 13:39:36 | exp4 | INFO | updated fold human=devit   ai=gemini_V2: n_test=30 TP=8 TN=20 FP=0 FN=2 acc=0.933 bal_acc=0.900 features=9
+2026-12-05 13:39:37 | exp4 | INFO | updated fold human=devit   ai=gemini_V3: n_test=31 TP=11 TN=18 FP=2 FN=0 acc=0.935 bal_acc=0.950 features=9
+2026-12-05 13:39:37 | exp4 | INFO | updated fold human=devit   ai=gemini_V4: n_test=30 TP=10 TN=17 FP=3 FN=0 acc=0.900 bal_acc=0.925 features=10
+2026-12-05 13:39:37 | exp4 | INFO | updated fold human=devit   ai=gemini_V5: n_test=30 TP=9 TN=20 FP=0 FN=1 acc=0.967 bal_acc=0.950 features=9
+2026-12-05 13:39:37 | exp4 | INFO | updated fold human=limhak  ai=gemini_V1: n_test=19 TP=7 TN=8 FP=2 FN=2 acc=0.789 bal_acc=0.789 features=7
+2026-12-05 13:39:37 | exp4 | INFO | updated fold human=limhak  ai=gemini_V2: n_test=20 TP=8 TN=10 FP=0 FN=2 acc=0.900 bal_acc=0.900 features=9
+2026-12-05 13:39:37 | exp4 | INFO | updated fold human=limhak  ai=gemini_V3: n_test=21 TP=11 TN=7 FP=3 FN=0 acc=0.857 bal_acc=0.850 features=8
+2026-12-05 13:39:37 | exp4 | INFO | updated fold human=limhak  ai=gemini_V4: n_test=20 TP=10 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=8
+2026-12-05 13:39:37 | exp4 | INFO | updated fold human=limhak  ai=gemini_V5: n_test=20 TP=9 TN=10 FP=0 FN=1 acc=0.950 bal_acc=0.950 features=8
+2026-12-05 13:39:37 | exp4 | INFO | updated fold human=meng    ai=gemini_V1: n_test=19 TP=6 TN=9 FP=1 FN=3 acc=0.789 bal_acc=0.783 features=8
+2026-12-05 13:39:37 | exp4 | INFO | updated fold human=meng    ai=gemini_V2: n_test=20 TP=8 TN=8 FP=2 FN=2 acc=0.800 bal_acc=0.800 features=9
+2026-12-05 13:39:37 | exp4 | INFO | updated fold human=meng    ai=gemini_V3: n_test=21 TP=11 TN=8 FP=2 FN=0 acc=0.905 bal_acc=0.900 features=8
+2026-12-05 13:39:37 | exp4 | INFO | updated fold human=meng    ai=gemini_V4: n_test=20 TP=10 TN=8 FP=2 FN=0 acc=0.900 bal_acc=0.900 features=9
+2026-12-05 13:39:38 | exp4 | INFO | updated fold human=meng    ai=gemini_V5: n_test=20 TP=10 TN=8 FP=2 FN=0 acc=0.900 bal_acc=0.900 features=9
+2026-12-05 13:39:38 | exp4 | INFO | updated fold human=tong    ai=gemini_V1: n_test=19 TP=7 TN=10 FP=0 FN=2 acc=0.895 bal_acc=0.889 features=8
+2026-12-05 13:39:38 | exp4 | INFO | updated fold human=tong    ai=gemini_V2: n_test=20 TP=8 TN=10 FP=0 FN=2 acc=0.900 bal_acc=0.900 features=9
+2026-12-05 13:39:38 | exp4 | INFO | updated fold human=tong    ai=gemini_V3: n_test=21 TP=11 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=8
+2026-12-05 13:39:38 | exp4 | INFO | updated fold human=tong    ai=gemini_V4: n_test=20 TP=10 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=8
+2026-12-05 13:39:38 | exp4 | INFO | updated fold human=tong    ai=gemini_V5: n_test=20 TP=10 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=8
+2026-12-05 13:39:38 | exp4 | INFO | UPDATED model SPEAKER-INDEPENDENT (pooled, 450 test decisions): TP=180 TN=231 FP=19 FN=20 | Acc=0.913 Prec=0.905 Rec=0.900 F1=0.902 Spec=0.924 BalAcc=0.912
+2026-12-05 13:39:38 | exp4 | INFO | Per-split balanced accuracy: min=0.783 median=0.900 max=1.000
+2026-12-05 13:39:38 | exp4 | INFO | Accuracy per held-out speaker:
+            mean  size
+speaker               
+devit      0.950   100
+gemini_V1  0.722    36
+gemini_V2  0.800    40
+gemini_V3  1.000    44
+gemini_V4  1.000    40
+gemini_V5  0.950    40
+limhak     0.900    50
+meng       0.820    50
+tong       1.000    50
+2026-12-05 13:39:38 | exp4 | INFO | UPDATED model IN-SAMPLE (features ['lfcc1_std', 'lfcc2_mean', 'mfcc6_std', 'syllable_rate', 'pause_mean', 'pause_max', 'silence_speech_ratio', 'f0_std']): TP=41 TN=49 FP=1 FN=9 | Acc=0.900 Prec=0.976 Rec=0.820 F1=0.891 Spec=0.980 BalAcc=0.900
+2026-12-05 13:39:44 | exp4 | INFO | Model comparison:
+                                                                      model  TP  TN  FP  FN  Accuracy  Precision  Recall    F1  Specificity  Balanced_acc
+                                         Previous (10-rule vote), in-sample  48  45   5   2     0.930      0.906   0.960 0.932        0.900         0.930
+                               Previous (10-rule vote), speaker-independent 189 200  50  11     0.864      0.791   0.945 0.861        0.800         0.872
+                                                         UPDATED, in-sample  41  49   1   9     0.900      0.976   0.820 0.891        0.980         0.900
+                                               UPDATED, speaker-independent 180 231  19  20     0.913      0.905   0.900 0.902        0.924         0.912
+      S1 pruning only (pause zeros kept) [sensitivity], speaker-independent 191 205  45   9     0.880      0.809   0.955 0.876        0.820         0.888
+            S2 3 cepstral features, vote [sensitivity], speaker-independent 198 222  28   2     0.933      0.876   0.990 0.930        0.888         0.939
+                      S3 lfcc1_std alone [sensitivity], speaker-independent 185 211  39  15     0.880      0.826   0.925 0.873        0.844         0.885
+S4 logistic regression, updated features [sensitivity], speaker-independent 199 224  26   1     0.940      0.884   0.995 0.936        0.896         0.946
+ S5 updated model without pause features [sensitivity], speaker-independent 178 209  41  22     0.860      0.813   0.890 0.850        0.836         0.863
+2026-12-05 13:39:44 | exp4 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e  (UNCHANGED)
+2026-12-05 13:39:44 | exp4 | INFO | END exp4_updated_model.py
+2026-12-05 13:39:45 | run_all | INFO | run_all.py: finished; figures and CSVs in outputs/
+2026-12-05 13:47:24 | notebook | INFO | ======================================================================
+2026-12-05 13:47:24 | notebook | INFO | START improved_model_analysis.ipynb (python 3.11.9)
+2026-12-05 13:47:24 | notebook | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e
+2026-12-05 13:47:25 | notebook | INFO | nb-previous human=devit ai=gemini_V1: TP=6 TN=20 FP=0 FN=3 acc=0.897 features=10
+2026-12-05 13:47:25 | notebook | INFO | nb-previous human=devit ai=gemini_V2: TP=8 TN=19 FP=1 FN=2 acc=0.900 features=10
+2026-12-05 13:47:25 | notebook | INFO | nb-previous human=devit ai=gemini_V3: TP=10 TN=18 FP=2 FN=1 acc=0.903 features=10
+2026-12-05 13:47:25 | notebook | INFO | nb-previous human=devit ai=gemini_V4: TP=10 TN=18 FP=2 FN=0 acc=0.933 features=10
+2026-12-05 13:47:25 | notebook | INFO | nb-previous human=devit ai=gemini_V5: TP=10 TN=17 FP=3 FN=0 acc=0.900 features=10
+2026-12-05 13:47:25 | notebook | INFO | nb-previous human=limhak ai=gemini_V1: TP=9 TN=7 FP=3 FN=0 acc=0.842 features=10
+2026-12-05 13:47:25 | notebook | INFO | nb-previous human=limhak ai=gemini_V2: TP=8 TN=9 FP=1 FN=2 acc=0.850 features=10
+2026-12-05 13:47:25 | notebook | INFO | nb-previous human=limhak ai=gemini_V3: TP=11 TN=3 FP=7 FN=0 acc=0.667 features=10
+2026-12-05 13:47:25 | notebook | INFO | nb-previous human=limhak ai=gemini_V4: TP=10 TN=6 FP=4 FN=0 acc=0.800 features=10
+2026-12-05 13:47:25 | notebook | INFO | nb-previous human=limhak ai=gemini_V5: TP=10 TN=7 FP=3 FN=0 acc=0.850 features=10
+2026-12-05 13:47:25 | notebook | INFO | nb-previous human=meng ai=gemini_V1: TP=9 TN=6 FP=4 FN=0 acc=0.789 features=10
+2026-12-05 13:47:25 | notebook | INFO | nb-previous human=meng ai=gemini_V2: TP=9 TN=6 FP=4 FN=1 acc=0.750 features=10
+2026-12-05 13:47:25 | notebook | INFO | nb-previous human=meng ai=gemini_V3: TP=11 TN=4 FP=6 FN=0 acc=0.714 features=10
+2026-12-05 13:47:25 | notebook | INFO | nb-previous human=meng ai=gemini_V4: TP=10 TN=5 FP=5 FN=0 acc=0.750 features=10
+2026-12-05 13:47:25 | notebook | INFO | nb-previous human=meng ai=gemini_V5: TP=10 TN=5 FP=5 FN=0 acc=0.750 features=10
+2026-12-05 13:47:25 | notebook | INFO | nb-previous human=tong ai=gemini_V1: TP=9 TN=10 FP=0 FN=0 acc=1.000 features=10
+2026-12-05 13:47:25 | notebook | INFO | nb-previous human=tong ai=gemini_V2: TP=8 TN=10 FP=0 FN=2 acc=0.900 features=10
+2026-12-05 13:47:25 | notebook | INFO | nb-previous human=tong ai=gemini_V3: TP=11 TN=10 FP=0 FN=0 acc=1.000 features=10
+2026-12-05 13:47:25 | notebook | INFO | nb-previous human=tong ai=gemini_V4: TP=10 TN=10 FP=0 FN=0 acc=1.000 features=10
+2026-12-05 13:47:26 | notebook | INFO | nb-previous human=tong ai=gemini_V5: TP=10 TN=10 FP=0 FN=0 acc=1.000 features=10
+2026-12-05 13:47:26 | notebook | INFO | nb previous in-sample acc=0.930; speaker-independent acc=0.864
+2026-12-05 13:47:27 | notebook | INFO | nb exp2 tong: 30 dB trim median diff 0.056s; tong10 pauses@25dB=4
+2026-12-05 13:47:42 | notebook | INFO | nb final features: ['lfcc1_std', 'lfcc2_mean', 'mfcc6_std', 'syllable_rate', 'pause_mean', 'pause_max', 'silence_speech_ratio', 'f0_std']
+2026-12-05 13:47:42 | notebook | INFO | nb-updated human=devit ai=gemini_V1: TP=6 TN=20 FP=0 FN=3 acc=0.897 features=9
+2026-12-05 13:47:42 | notebook | INFO | nb-updated human=devit ai=gemini_V2: TP=8 TN=20 FP=0 FN=2 acc=0.933 features=9
+2026-12-05 13:47:42 | notebook | INFO | nb-updated human=devit ai=gemini_V3: TP=11 TN=18 FP=2 FN=0 acc=0.935 features=9
+2026-12-05 13:47:42 | notebook | INFO | nb-updated human=devit ai=gemini_V4: TP=10 TN=17 FP=3 FN=0 acc=0.900 features=10
+2026-12-05 13:47:42 | notebook | INFO | nb-updated human=devit ai=gemini_V5: TP=9 TN=20 FP=0 FN=1 acc=0.967 features=9
+2026-12-05 13:47:43 | notebook | INFO | nb-updated human=limhak ai=gemini_V1: TP=7 TN=8 FP=2 FN=2 acc=0.789 features=7
+2026-12-05 13:47:43 | notebook | INFO | nb-updated human=limhak ai=gemini_V2: TP=8 TN=10 FP=0 FN=2 acc=0.900 features=9
+2026-12-05 13:47:43 | notebook | INFO | nb-updated human=limhak ai=gemini_V3: TP=11 TN=7 FP=3 FN=0 acc=0.857 features=8
+2026-12-05 13:47:43 | notebook | INFO | nb-updated human=limhak ai=gemini_V4: TP=10 TN=10 FP=0 FN=0 acc=1.000 features=8
+2026-12-05 13:47:43 | notebook | INFO | nb-updated human=limhak ai=gemini_V5: TP=9 TN=10 FP=0 FN=1 acc=0.950 features=8
+2026-12-05 13:47:43 | notebook | INFO | nb-updated human=meng ai=gemini_V1: TP=6 TN=9 FP=1 FN=3 acc=0.789 features=8
+2026-12-05 13:47:43 | notebook | INFO | nb-updated human=meng ai=gemini_V2: TP=8 TN=8 FP=2 FN=2 acc=0.800 features=9
+2026-12-05 13:47:43 | notebook | INFO | nb-updated human=meng ai=gemini_V3: TP=11 TN=8 FP=2 FN=0 acc=0.905 features=8
+2026-12-05 13:47:43 | notebook | INFO | nb-updated human=meng ai=gemini_V4: TP=10 TN=8 FP=2 FN=0 acc=0.900 features=9
+2026-12-05 13:47:43 | notebook | INFO | nb-updated human=meng ai=gemini_V5: TP=10 TN=8 FP=2 FN=0 acc=0.900 features=9
+2026-12-05 13:47:43 | notebook | INFO | nb-updated human=tong ai=gemini_V1: TP=7 TN=10 FP=0 FN=2 acc=0.895 features=8
+2026-12-05 13:47:43 | notebook | INFO | nb-updated human=tong ai=gemini_V2: TP=8 TN=10 FP=0 FN=2 acc=0.900 features=9
+2026-12-05 13:47:44 | notebook | INFO | nb-updated human=tong ai=gemini_V3: TP=11 TN=10 FP=0 FN=0 acc=1.000 features=8
+2026-12-05 13:47:44 | notebook | INFO | nb-updated human=tong ai=gemini_V4: TP=10 TN=10 FP=0 FN=0 acc=1.000 features=8
+2026-12-05 13:47:44 | notebook | INFO | nb-updated human=tong ai=gemini_V5: TP=10 TN=10 FP=0 FN=0 acc=1.000 features=8
+2026-12-05 13:47:44 | notebook | INFO | nb updated speaker-independent acc=0.913 F1=0.902
+2026-12-05 13:47:50 | notebook | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e  (UNCHANGED)
+2026-12-05 13:47:50 | notebook | INFO | END improved_model_analysis.ipynb
+2026-12-05 14:28:40 | docx_check | INFO | ======================================================================
+2026-12-05 14:28:40 | docx_check | INFO | START docx feature-set check (ad hoc)  (python 3.11.9, pandas 3.1.2, numpy 2.4.6)
+2026-12-05 14:28:40 | docx_check | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e
+2026-12-05 14:28:40 | docx_check | INFO | Evaluating feature set from voice_feature_decission.docx: ['lfcc1_std', 'lfcc2_mean', 'mfcc6_std', 'syllable_rate', 'spec_centroid_mean', 'f0_std']
+2026-12-05 14:28:40 | docx_check | INFO | docx 6-feature vote IN-SAMPLE: TP=45 TN=47 FP=3 FN=5 | Acc=0.920 Prec=0.938 Rec=0.900 F1=0.918 Spec=0.940 BalAcc=0.920
+2026-12-05 14:28:40 | docx_check | INFO | docx 6-feature vote SPEAKER-INDEPENDENT (20 splits): TP=176 TN=218 FP=32 FN=24 | Acc=0.876 Prec=0.846 Rec=0.880 F1=0.863 Spec=0.872 BalAcc=0.876
+2026-12-05 14:28:40 | docx_check | INFO | per-split bal acc min=0.650 median=0.850
+2026-12-05 14:28:40 | docx_check | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e  (UNCHANGED)
+2026-12-05 14:28:40 | docx_check | INFO | END docx feature-set check (ad hoc)
+2026-12-05 16:08:43 | run_all | INFO | run_all.py: running exp1 -> exp4
+2026-12-05 16:08:43 | exp1 | INFO | ======================================================================
+2026-12-05 16:08:43 | exp1 | INFO | START exp1_speaker_holdout.py  (python 3.11.9, pandas 3.1.2, numpy 2.4.6)
+2026-12-05 16:08:43 | exp1 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e
+2026-12-05 16:08:43 | exp1 | INFO | Speakers: devit=20, gemini_V1=9, gemini_V2=10, gemini_V3=11, gemini_V4=10, gemini_V5=10, limhak=10, meng=10, tong=10
+2026-12-05 16:08:43 | exp1 | INFO | Previous-model features (10): ['lfcc1_std', 'lfcc2_mean', 'mfcc6_std', 'spec_bandwidth_mean', 'syllable_rate', 'pause_mean', 'pause_max', 'silence_speech_ratio', 'spec_centroid_mean', 'f0_std']
+2026-12-05 16:08:43 | exp1 | INFO | Previous model IN-SAMPLE: TP=48 TN=45 FP=5 FN=2 | Acc=0.930 Prec=0.906 Rec=0.960 F1=0.932 Spec=0.900 BalAcc=0.930
+2026-12-05 16:08:43 | exp1 | INFO | prev fold human=devit   ai=gemini_V1: n_test=29 TP=6 TN=20 FP=0 FN=3 acc=0.897 bal_acc=0.833 features=10
+2026-12-05 16:08:43 | exp1 | INFO | prev fold human=devit   ai=gemini_V2: n_test=30 TP=8 TN=19 FP=1 FN=2 acc=0.900 bal_acc=0.875 features=10
+2026-12-05 16:08:43 | exp1 | INFO | prev fold human=devit   ai=gemini_V3: n_test=31 TP=10 TN=18 FP=2 FN=1 acc=0.903 bal_acc=0.905 features=10
+2026-12-05 16:08:43 | exp1 | INFO | prev fold human=devit   ai=gemini_V4: n_test=30 TP=10 TN=18 FP=2 FN=0 acc=0.933 bal_acc=0.950 features=10
+2026-12-05 16:08:43 | exp1 | INFO | prev fold human=devit   ai=gemini_V5: n_test=30 TP=10 TN=17 FP=3 FN=0 acc=0.900 bal_acc=0.925 features=10
+2026-12-05 16:08:43 | exp1 | INFO | prev fold human=limhak  ai=gemini_V1: n_test=19 TP=9 TN=7 FP=3 FN=0 acc=0.842 bal_acc=0.850 features=10
+2026-12-05 16:08:43 | exp1 | INFO | prev fold human=limhak  ai=gemini_V2: n_test=20 TP=8 TN=9 FP=1 FN=2 acc=0.850 bal_acc=0.850 features=10
+2026-12-05 16:08:43 | exp1 | INFO | prev fold human=limhak  ai=gemini_V3: n_test=21 TP=11 TN=3 FP=7 FN=0 acc=0.667 bal_acc=0.650 features=10
+2026-12-05 16:08:43 | exp1 | INFO | prev fold human=limhak  ai=gemini_V4: n_test=20 TP=10 TN=6 FP=4 FN=0 acc=0.800 bal_acc=0.800 features=10
+2026-12-05 16:08:43 | exp1 | INFO | prev fold human=limhak  ai=gemini_V5: n_test=20 TP=10 TN=7 FP=3 FN=0 acc=0.850 bal_acc=0.850 features=10
+2026-12-05 16:08:43 | exp1 | INFO | prev fold human=meng    ai=gemini_V1: n_test=19 TP=9 TN=6 FP=4 FN=0 acc=0.789 bal_acc=0.800 features=10
+2026-12-05 16:08:44 | exp1 | INFO | prev fold human=meng    ai=gemini_V2: n_test=20 TP=9 TN=6 FP=4 FN=1 acc=0.750 bal_acc=0.750 features=10
+2026-12-05 16:08:44 | exp1 | INFO | prev fold human=meng    ai=gemini_V3: n_test=21 TP=11 TN=4 FP=6 FN=0 acc=0.714 bal_acc=0.700 features=10
+2026-12-05 16:08:44 | exp1 | INFO | prev fold human=meng    ai=gemini_V4: n_test=20 TP=10 TN=5 FP=5 FN=0 acc=0.750 bal_acc=0.750 features=10
+2026-12-05 16:08:44 | exp1 | INFO | prev fold human=meng    ai=gemini_V5: n_test=20 TP=10 TN=5 FP=5 FN=0 acc=0.750 bal_acc=0.750 features=10
+2026-12-05 16:08:44 | exp1 | INFO | prev fold human=tong    ai=gemini_V1: n_test=19 TP=9 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=10
+2026-12-05 16:08:44 | exp1 | INFO | prev fold human=tong    ai=gemini_V2: n_test=20 TP=8 TN=10 FP=0 FN=2 acc=0.900 bal_acc=0.900 features=10
+2026-12-05 16:08:44 | exp1 | INFO | prev fold human=tong    ai=gemini_V3: n_test=21 TP=11 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=10
+2026-12-05 16:08:44 | exp1 | INFO | prev fold human=tong    ai=gemini_V4: n_test=20 TP=10 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=10
+2026-12-05 16:08:44 | exp1 | INFO | prev fold human=tong    ai=gemini_V5: n_test=20 TP=10 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=10
+2026-12-05 16:08:44 | exp1 | INFO | Previous model SPEAKER-INDEPENDENT (pooled over 20 splits, 450 test decisions): TP=189 TN=200 FP=50 FN=11 | Acc=0.864 Prec=0.791 Rec=0.945 F1=0.861 Spec=0.800 BalAcc=0.873
+2026-12-05 16:08:44 | exp1 | INFO | Per-split balanced accuracy: min=0.650 median=0.850 max=1.000
+2026-12-05 16:08:44 | exp1 | INFO | Accuracy per held-out speaker:
+            mean  size
+speaker               
+devit      0.920   100
+gemini_V1  0.917    36
+gemini_V2  0.825    40
+gemini_V3  0.977    44
+gemini_V4  1.000    40
+gemini_V5  1.000    40
+limhak     0.640    50
+meng       0.520    50
+tong       1.000    50
+2026-12-05 16:08:44 | exp1 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e  (UNCHANGED)
+2026-12-05 16:08:44 | exp1 | INFO | END exp1_speaker_holdout.py
+2026-12-05 16:08:44 | exp2 | INFO | ======================================================================
+2026-12-05 16:08:44 | exp2 | INFO | START exp2_pause_zero_investigation.py  (python 3.11.9, pandas 3.1.2, numpy 2.4.6)
+2026-12-05 16:08:44 | exp2 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e
+2026-12-05 16:08:44 | exp2 | INFO | pause_mean==0: 19 clips (19 human, 0 AI)
+2026-12-05 16:08:44 | exp2 | INFO | pause_mean==0 rows identical to n_pauses==0 rows: True
+2026-12-05 16:08:44 | exp2 | INFO | On those rows pause_max==0: True, silence_speech_ratio==0: True
+2026-12-05 16:08:44 | exp2 | INFO | Zero pause_mean by speaker:
+pause_mean  non_zero  zero
+speaker                   
+devit              5    15
+gemini_V1          9     0
+gemini_V2         10     0
+gemini_V3         11     0
+gemini_V4         10     0
+gemini_V5         10     0
+limhak             7     3
+meng              10     0
+tong               9     1
+2026-12-05 16:08:44 | exp2 | INFO | Zero-pause files: 10_real_tong.wav, 14_real_Limhak.wav, 15_real_Limhak.wav, 20_real_Limhak.wav, 36_real_devit.wav, 37_real_devit.wav, 38_real_devit.wav, 39_real_devit.wav, 40_real_devit.wav, 41_real_devit.wav, 42_real_devit.wav, 43_real_devit.wav, 44_real_devit.wav, 45_real_devit.wav, 46_real_devit.wav, 47_real_devit.wav, 48_real_devit.wav, 49_real_devit.wav, 50_real_devit.wav
+2026-12-05 16:08:44 | exp2 | INFO | Smallest non-zero pause_max = 0.160s; all pause_max are whole multiples of 0.032 s: True -> detector uses 32 ms frames and a minimum pause of ~0.16 s (5 frames)
+2026-12-05 16:08:44 | exp2 | INFO | Sanity: silence_speech_ratio vs total_pause/(duration-total_pause): r=0.9997, max abs diff=0.0082 -> the three pause features are computed consistently from one pause list
+2026-12-05 16:08:44 | exp2 | INFO | Human clips, zero-pause (n=19) vs has-pause (n=31):
+           feature  median_zero_pause  median_has_pause  mannwhitney_p
+      duration_sec            10.6489           12.4480         0.7190
+         mfcc1_std            77.3847           94.7431         0.0000
+         lfcc1_std            49.5485           64.0095         0.0003
+        mfcc1_mean          -228.4329         -241.8070         0.0753
+spec_centroid_mean           948.9584         1370.8721         0.1501
+     syllable_rate             3.8654            4.2357         0.0550
+2026-12-05 16:08:44 | exp2 | INFO | Human clips whose duration is NOT a multiple of 32 ms (different recording/export path): 09_real_tong.wav, 10_real_tong.wav, 11_real_Limhak.wav, 14_real_Limhak.wav, 20_real_Limhak.wav, 36_real_devit.wav, 37_real_devit.wav, 38_real_devit.wav, 39_real_devit.wav, 45_real_devit.wav, 46_real_devit.wav, 49_real_devit.wav
+2026-12-05 16:08:44 | exp2 | INFO | All AI clips on the 32 ms grid: True
+2026-12-05 16:08:45 | exp2 | INFO | Tong audio re-detection (our reconstruction):
+            file  raw_duration_s  csv_duration_s  csv_n_pauses  noise_floor_p10_dB  n_pauses@20dB  trimmed_dur@20dB  n_pauses@25dB  trimmed_dur@25dB  n_pauses@30dB  trimmed_dur@30dB  n_pauses@35dB  trimmed_dur@35dB  n_pauses@40dB  trimmed_dur@40dB
+01_real_tong.wav           16.52           13.57             2              -35.63              6             13.49              5             13.50              5             13.54              2             15.44              0             16.13
+02_real_tong.wav           16.52           14.30             6              -34.51              5             12.88              7             14.21              7             14.24              1             15.87              0             16.21
+03_real_tong.wav           15.64           11.26             4              -39.86              3             10.59              4             11.17              5             11.20              1             11.23              1             14.80
+04_real_tong.wav           17.32           12.26             5              -35.41              7             12.16              7             12.19              6             12.19              2             16.27              0             16.88
+05_real_tong.wav           16.96           12.38             5              -40.13              6             12.29              6             12.30              5             12.34              5             12.37              0             15.92
+06_real_tong.wav           16.44           15.04             5              -33.82              7             14.51              8             14.93              8             14.99              0             15.81              0             16.05
+07_real_tong.wav           17.32           13.60             5              -38.17              6             13.47              6             13.50              6             13.54              4             15.34              1             16.66
+08_real_tong.wav           15.72           13.25             6              -35.12              6             11.84              6             11.89              7             13.22              2             15.15              0             15.36
+09_real_tong.wav           15.64           14.07             7              -35.74              8             11.55              8             14.03              9             14.03              2             14.56              0             15.17
+10_real_tong.wav           16.12           15.64             0              -29.32              4             12.43              4             12.45              0             15.34              0             15.84              0             15.98
+2026-12-05 16:08:45 | exp2 | INFO | Trimmed duration at 30 dB vs CSV duration: median abs diff = 0.056s (max 0.296s) -> CSV durations are consistent with a ~30 dB relative trim
+2026-12-05 16:08:45 | exp2 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e  (UNCHANGED)
+2026-12-05 16:08:45 | exp2 | INFO | END exp2_pause_zero_investigation.py
+2026-12-05 16:08:45 | exp3 | INFO | ======================================================================
+2026-12-05 16:08:45 | exp3 | INFO | START exp3_correlation_selection.py  (python 3.11.9, pandas 3.1.2, numpy 2.4.6)
+2026-12-05 16:08:45 | exp3 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e
+2026-12-05 16:08:52 | exp3 | INFO | All-feature matrix: 101 columns, 12 pairs with |r| >= 0.85
+2026-12-05 16:08:53 | exp3 | INFO | Top candidate pairs (Spearman):
+          feature_a            feature_b  r_missing_handled  r_raw_with_zeros
+spec_bandwidth_mean   spec_centroid_mean              0.891             0.891
+         lfcc2_mean  spec_bandwidth_mean             -0.857            -0.857
+         pause_mean            pause_max              0.837             0.913
+          pause_max silence_speech_ratio              0.723             0.852
+         lfcc2_mean   spec_centroid_mean             -0.708            -0.708
+          lfcc1_std           lfcc2_mean             -0.700            -0.700
+          lfcc1_std            mfcc6_std              0.692             0.692
+         lfcc2_mean            mfcc6_std             -0.629            -0.629
+         pause_mean silence_speech_ratio              0.565             0.767
+spec_bandwidth_mean               f0_std              0.541             0.541
+          lfcc1_std        syllable_rate              0.532             0.532
+          lfcc1_std  spec_bandwidth_mean              0.529             0.529
+2026-12-05 16:08:53 | exp3 | INFO | Excluded by instruction (not candidates): ['hnr_mean', 'jitter_local', 'f0_range', 'shimmer_local']
+2026-12-05 16:08:53 | exp3 | INFO | Training AUC of candidates (all clips): lfcc1_std=0.968, lfcc2_mean=0.951, mfcc6_std=0.936, spec_bandwidth_mean=0.815, syllable_rate=0.815, pause_mean=0.655, pause_max=0.632, silence_speech_ratio=0.619, spec_centroid_mean=0.755, f0_std=0.667
+2026-12-05 16:08:53 | exp3 | INFO | DROP spec_centroid_mean: r=+0.891 with spec_bandwidth_mean; lower train AUC (0.755 vs 0.815)
+2026-12-05 16:08:53 | exp3 | INFO | DROP spec_bandwidth_mean: r=-0.857 with lfcc2_mean; partner is a forced cepstral feature
+2026-12-05 16:08:53 | exp3 | INFO | FINAL selected features (8): ['lfcc1_std', 'lfcc2_mean', 'mfcc6_std', 'syllable_rate', 'pause_mean', 'pause_max', 'silence_speech_ratio', 'f0_std']
+2026-12-05 16:08:53 | exp3 | INFO | split human=devit   ai=gemini_V1: kept 9 -> dropped spec_centroid_mean(r=+0.85 w/ spec_bandwidth_mean)
+2026-12-05 16:08:53 | exp3 | INFO | split human=devit   ai=gemini_V2: kept 9 -> dropped spec_bandwidth_mean(r=-0.92 w/ lfcc2_mean)
+2026-12-05 16:08:53 | exp3 | INFO | split human=devit   ai=gemini_V3: kept 9 -> dropped spec_centroid_mean(r=+0.86 w/ spec_bandwidth_mean)
+2026-12-05 16:08:53 | exp3 | INFO | split human=devit   ai=gemini_V4: kept 10 -> dropped none
+2026-12-05 16:08:54 | exp3 | INFO | split human=devit   ai=gemini_V5: kept 9 -> dropped spec_centroid_mean(r=+0.86 w/ spec_bandwidth_mean)
+2026-12-05 16:08:54 | exp3 | INFO | split human=limhak  ai=gemini_V1: kept 7 -> dropped spec_centroid_mean(r=+0.89 w/ spec_bandwidth_mean), spec_bandwidth_mean(r=-0.85 w/ lfcc2_mean), pause_max(r=+0.85 w/ pause_mean)
+2026-12-05 16:08:54 | exp3 | INFO | split human=limhak  ai=gemini_V2: kept 9 -> dropped spec_bandwidth_mean(r=-0.91 w/ lfcc2_mean)
+2026-12-05 16:08:54 | exp3 | INFO | split human=limhak  ai=gemini_V3: kept 8 -> dropped spec_centroid_mean(r=+0.90 w/ spec_bandwidth_mean), spec_bandwidth_mean(r=-0.85 w/ lfcc2_mean)
+2026-12-05 16:08:54 | exp3 | INFO | split human=limhak  ai=gemini_V4: kept 8 -> dropped spec_centroid_mean(r=+0.89 w/ spec_bandwidth_mean), pause_max(r=+0.86 w/ pause_mean)
+2026-12-05 16:08:54 | exp3 | INFO | split human=limhak  ai=gemini_V5: kept 8 -> dropped spec_centroid_mean(r=+0.91 w/ spec_bandwidth_mean), pause_max(r=+0.85 w/ pause_mean)
+2026-12-05 16:08:54 | exp3 | INFO | split human=meng    ai=gemini_V1: kept 8 -> dropped spec_centroid_mean(r=+0.94 w/ spec_bandwidth_mean), spec_bandwidth_mean(r=-0.86 w/ lfcc2_mean)
+2026-12-05 16:08:54 | exp3 | INFO | split human=meng    ai=gemini_V2: kept 9 -> dropped spec_bandwidth_mean(r=+0.92 w/ spec_centroid_mean)
+2026-12-05 16:08:54 | exp3 | INFO | split human=meng    ai=gemini_V3: kept 8 -> dropped spec_centroid_mean(r=+0.94 w/ spec_bandwidth_mean), spec_bandwidth_mean(r=-0.86 w/ lfcc2_mean)
+2026-12-05 16:08:54 | exp3 | INFO | split human=meng    ai=gemini_V4: kept 9 -> dropped spec_bandwidth_mean(r=+0.93 w/ spec_centroid_mean)
+2026-12-05 16:08:54 | exp3 | INFO | split human=meng    ai=gemini_V5: kept 9 -> dropped spec_bandwidth_mean(r=+0.94 w/ spec_centroid_mean)
+2026-12-05 16:08:54 | exp3 | INFO | split human=tong    ai=gemini_V1: kept 8 -> dropped pause_mean(r=+0.87 w/ pause_max), spec_centroid_mean(r=+0.87 w/ spec_bandwidth_mean)
+2026-12-05 16:08:54 | exp3 | INFO | split human=tong    ai=gemini_V2: kept 9 -> dropped spec_bandwidth_mean(r=-0.90 w/ lfcc2_mean)
+2026-12-05 16:08:54 | exp3 | INFO | split human=tong    ai=gemini_V3: kept 8 -> dropped spec_centroid_mean(r=+0.88 w/ spec_bandwidth_mean), pause_mean(r=+0.86 w/ pause_max)
+2026-12-05 16:08:54 | exp3 | INFO | split human=tong    ai=gemini_V4: kept 8 -> dropped pause_mean(r=+0.88 w/ pause_max), spec_centroid_mean(r=+0.87 w/ spec_bandwidth_mean)
+2026-12-05 16:08:54 | exp3 | INFO | split human=tong    ai=gemini_V5: kept 8 -> dropped spec_centroid_mean(r=+0.88 w/ spec_bandwidth_mean), pause_mean(r=+0.88 w/ pause_max)
+2026-12-05 16:08:54 | exp3 | INFO | Selection frequency across 20 training-only selections:
+lfcc1_std               1.00
+lfcc2_mean              1.00
+mfcc6_std               1.00
+spec_bandwidth_mean     0.50
+syllable_rate           1.00
+pause_mean              0.80
+pause_max               0.85
+silence_speech_ratio    1.00
+spec_centroid_mean      0.35
+f0_std                  1.00
+2026-12-05 16:08:54 | exp3 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e  (UNCHANGED)
+2026-12-05 16:08:54 | exp3 | INFO | END exp3_correlation_selection.py
+2026-12-05 16:08:54 | exp4 | INFO | ======================================================================
+2026-12-05 16:08:54 | exp4 | INFO | START exp4_updated_model.py  (python 3.11.9, pandas 3.1.2, numpy 2.4.6)
+2026-12-05 16:08:54 | exp4 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e
+2026-12-05 16:08:54 | exp4 | INFO | updated fold human=devit   ai=gemini_V1: n_test=29 TP=6 TN=20 FP=0 FN=3 acc=0.897 bal_acc=0.833 features=9
+2026-12-05 16:08:54 | exp4 | INFO | updated fold human=devit   ai=gemini_V2: n_test=30 TP=8 TN=20 FP=0 FN=2 acc=0.933 bal_acc=0.900 features=9
+2026-12-05 16:08:54 | exp4 | INFO | updated fold human=devit   ai=gemini_V3: n_test=31 TP=11 TN=18 FP=2 FN=0 acc=0.935 bal_acc=0.950 features=9
+2026-12-05 16:08:55 | exp4 | INFO | updated fold human=devit   ai=gemini_V4: n_test=30 TP=10 TN=17 FP=3 FN=0 acc=0.900 bal_acc=0.925 features=10
+2026-12-05 16:08:55 | exp4 | INFO | updated fold human=devit   ai=gemini_V5: n_test=30 TP=9 TN=20 FP=0 FN=1 acc=0.967 bal_acc=0.950 features=9
+2026-12-05 16:08:55 | exp4 | INFO | updated fold human=limhak  ai=gemini_V1: n_test=19 TP=7 TN=8 FP=2 FN=2 acc=0.789 bal_acc=0.789 features=7
+2026-12-05 16:08:55 | exp4 | INFO | updated fold human=limhak  ai=gemini_V2: n_test=20 TP=8 TN=10 FP=0 FN=2 acc=0.900 bal_acc=0.900 features=9
+2026-12-05 16:08:55 | exp4 | INFO | updated fold human=limhak  ai=gemini_V3: n_test=21 TP=11 TN=7 FP=3 FN=0 acc=0.857 bal_acc=0.850 features=8
+2026-12-05 16:08:55 | exp4 | INFO | updated fold human=limhak  ai=gemini_V4: n_test=20 TP=10 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=8
+2026-12-05 16:08:55 | exp4 | INFO | updated fold human=limhak  ai=gemini_V5: n_test=20 TP=9 TN=10 FP=0 FN=1 acc=0.950 bal_acc=0.950 features=8
+2026-12-05 16:08:55 | exp4 | INFO | updated fold human=meng    ai=gemini_V1: n_test=19 TP=6 TN=9 FP=1 FN=3 acc=0.789 bal_acc=0.783 features=8
+2026-12-05 16:08:55 | exp4 | INFO | updated fold human=meng    ai=gemini_V2: n_test=20 TP=8 TN=8 FP=2 FN=2 acc=0.800 bal_acc=0.800 features=9
+2026-12-05 16:08:55 | exp4 | INFO | updated fold human=meng    ai=gemini_V3: n_test=21 TP=11 TN=8 FP=2 FN=0 acc=0.905 bal_acc=0.900 features=8
+2026-12-05 16:08:55 | exp4 | INFO | updated fold human=meng    ai=gemini_V4: n_test=20 TP=10 TN=8 FP=2 FN=0 acc=0.900 bal_acc=0.900 features=9
+2026-12-05 16:08:55 | exp4 | INFO | updated fold human=meng    ai=gemini_V5: n_test=20 TP=10 TN=8 FP=2 FN=0 acc=0.900 bal_acc=0.900 features=9
+2026-12-05 16:08:56 | exp4 | INFO | updated fold human=tong    ai=gemini_V1: n_test=19 TP=7 TN=10 FP=0 FN=2 acc=0.895 bal_acc=0.889 features=8
+2026-12-05 16:08:56 | exp4 | INFO | updated fold human=tong    ai=gemini_V2: n_test=20 TP=8 TN=10 FP=0 FN=2 acc=0.900 bal_acc=0.900 features=9
+2026-12-05 16:08:56 | exp4 | INFO | updated fold human=tong    ai=gemini_V3: n_test=21 TP=11 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=8
+2026-12-05 16:08:56 | exp4 | INFO | updated fold human=tong    ai=gemini_V4: n_test=20 TP=10 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=8
+2026-12-05 16:08:56 | exp4 | INFO | updated fold human=tong    ai=gemini_V5: n_test=20 TP=10 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=8
+2026-12-05 16:08:56 | exp4 | INFO | UPDATED model SPEAKER-INDEPENDENT (pooled, 450 test decisions): TP=180 TN=231 FP=19 FN=20 | Acc=0.913 Prec=0.905 Rec=0.900 F1=0.902 Spec=0.924 BalAcc=0.912
+2026-12-05 16:08:56 | exp4 | INFO | Per-split balanced accuracy: min=0.783 median=0.900 max=1.000
+2026-12-05 16:08:56 | exp4 | INFO | Accuracy per held-out speaker:
+            mean  size
+speaker               
+devit      0.950   100
+gemini_V1  0.722    36
+gemini_V2  0.800    40
+gemini_V3  1.000    44
+gemini_V4  1.000    40
+gemini_V5  0.950    40
+limhak     0.900    50
+meng       0.820    50
+tong       1.000    50
+2026-12-05 16:08:56 | exp4 | INFO | UPDATED model IN-SAMPLE (features ['lfcc1_std', 'lfcc2_mean', 'mfcc6_std', 'syllable_rate', 'pause_mean', 'pause_max', 'silence_speech_ratio', 'f0_std']): TP=41 TN=49 FP=1 FN=9 | Acc=0.900 Prec=0.976 Rec=0.820 F1=0.891 Spec=0.980 BalAcc=0.900
+2026-12-05 16:09:02 | exp4 | INFO | Model comparison:
+                                                                      model  TP  TN  FP  FN  Accuracy  Precision  Recall    F1  Specificity  Balanced_acc
+                                         Previous (10-rule vote), in-sample  48  45   5   2     0.930      0.906   0.960 0.932        0.900         0.930
+                               Previous (10-rule vote), speaker-independent 189 200  50  11     0.864      0.791   0.945 0.861        0.800         0.872
+                                                         UPDATED, in-sample  41  49   1   9     0.900      0.976   0.820 0.891        0.980         0.900
+                                               UPDATED, speaker-independent 180 231  19  20     0.913      0.905   0.900 0.902        0.924         0.912
+      S1 pruning only (pause zeros kept) [sensitivity], speaker-independent 191 205  45   9     0.880      0.809   0.955 0.876        0.820         0.888
+            S2 3 cepstral features, vote [sensitivity], speaker-independent 198 222  28   2     0.933      0.876   0.990 0.930        0.888         0.939
+                      S3 lfcc1_std alone [sensitivity], speaker-independent 185 211  39  15     0.880      0.826   0.925 0.873        0.844         0.885
+S4 logistic regression, updated features [sensitivity], speaker-independent 199 224  26   1     0.940      0.884   0.995 0.936        0.896         0.946
+ S5 updated model without pause features [sensitivity], speaker-independent 178 209  41  22     0.860      0.813   0.890 0.850        0.836         0.863
+2026-12-05 16:09:02 | exp4 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e  (UNCHANGED)
+2026-12-05 16:09:02 | exp4 | INFO | END exp4_updated_model.py
+2026-12-05 16:09:02 | run_all | INFO | run_all.py: finished; figures and CSVs in outputs/
+2026-12-05 16:14:54 | exp5 | INFO | ======================================================================
+2026-12-05 16:14:54 | exp5 | INFO | START exp5_duplicates_only.py  (python 3.11.9, pandas 3.1.2, numpy 2.4.6)
+2026-12-05 16:14:54 | exp5 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e
+2026-12-05 16:14:54 | exp5 | INFO | Full-data selection (zeros kept): kept 7 = ['lfcc1_std', 'lfcc2_mean', 'mfcc6_std', 'syllable_rate', 'pause_mean', 'silence_speech_ratio', 'f0_std']
+2026-12-05 16:14:54 | exp5 | INFO |   dropped pause_max (r=+0.913 with pause_mean; lower train AUC (0.772 vs 0.786))
+2026-12-05 16:14:54 | exp5 | INFO |   dropped spec_centroid_mean (r=+0.891 with spec_bandwidth_mean; lower train AUC (0.755 vs 0.815))
+2026-12-05 16:14:54 | exp5 | INFO |   dropped spec_bandwidth_mean (r=-0.857 with lfcc2_mean; partner is a forced cepstral feature)
+2026-12-05 16:14:54 | exp5 | INFO | dup-only fold human=devit   ai=gemini_V1: n_test=29 TP=6 TN=20 FP=0 FN=3 acc=0.897 bal_acc=0.833 features=8
+2026-12-05 16:14:54 | exp5 | INFO | dup-only fold human=devit   ai=gemini_V2: n_test=30 TP=8 TN=19 FP=1 FN=2 acc=0.900 bal_acc=0.875 features=9
+2026-12-05 16:14:54 | exp5 | INFO | dup-only fold human=devit   ai=gemini_V3: n_test=31 TP=11 TN=18 FP=2 FN=0 acc=0.935 bal_acc=0.950 features=9
+2026-12-05 16:14:54 | exp5 | INFO | dup-only fold human=devit   ai=gemini_V4: n_test=30 TP=10 TN=18 FP=2 FN=0 acc=0.933 bal_acc=0.950 features=9
+2026-12-05 16:14:54 | exp5 | INFO | dup-only fold human=devit   ai=gemini_V5: n_test=30 TP=10 TN=20 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=8
+2026-12-05 16:14:54 | exp5 | INFO | dup-only fold human=limhak  ai=gemini_V1: n_test=19 TP=9 TN=5 FP=5 FN=0 acc=0.737 bal_acc=0.750 features=7
+2026-12-05 16:14:54 | exp5 | INFO | dup-only fold human=limhak  ai=gemini_V2: n_test=20 TP=9 TN=8 FP=2 FN=1 acc=0.850 bal_acc=0.850 features=8
+2026-12-05 16:14:55 | exp5 | INFO | dup-only fold human=limhak  ai=gemini_V3: n_test=21 TP=11 TN=3 FP=7 FN=0 acc=0.667 bal_acc=0.650 features=7
+2026-12-05 16:14:55 | exp5 | INFO | dup-only fold human=limhak  ai=gemini_V4: n_test=20 TP=10 TN=8 FP=2 FN=0 acc=0.900 bal_acc=0.900 features=8
+2026-12-05 16:14:55 | exp5 | INFO | dup-only fold human=limhak  ai=gemini_V5: n_test=20 TP=10 TN=9 FP=1 FN=0 acc=0.950 bal_acc=0.950 features=8
+2026-12-05 16:14:55 | exp5 | INFO | dup-only fold human=meng    ai=gemini_V1: n_test=19 TP=9 TN=6 FP=4 FN=0 acc=0.789 bal_acc=0.800 features=7
+2026-12-05 16:14:55 | exp5 | INFO | dup-only fold human=meng    ai=gemini_V2: n_test=20 TP=9 TN=6 FP=4 FN=1 acc=0.750 bal_acc=0.750 features=8
+2026-12-05 16:14:55 | exp5 | INFO | dup-only fold human=meng    ai=gemini_V3: n_test=21 TP=11 TN=3 FP=7 FN=0 acc=0.667 bal_acc=0.650 features=7
+2026-12-05 16:14:55 | exp5 | INFO | dup-only fold human=meng    ai=gemini_V4: n_test=20 TP=10 TN=6 FP=4 FN=0 acc=0.800 bal_acc=0.800 features=8
+2026-12-05 16:14:55 | exp5 | INFO | dup-only fold human=meng    ai=gemini_V5: n_test=20 TP=10 TN=6 FP=4 FN=0 acc=0.800 bal_acc=0.800 features=8
+2026-12-05 16:14:55 | exp5 | INFO | dup-only fold human=tong    ai=gemini_V1: n_test=19 TP=9 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=7
+2026-12-05 16:14:55 | exp5 | INFO | dup-only fold human=tong    ai=gemini_V2: n_test=20 TP=8 TN=10 FP=0 FN=2 acc=0.900 bal_acc=0.900 features=7
+2026-12-05 16:14:55 | exp5 | INFO | dup-only fold human=tong    ai=gemini_V3: n_test=21 TP=11 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=7
+2026-12-05 16:14:55 | exp5 | INFO | dup-only fold human=tong    ai=gemini_V4: n_test=20 TP=10 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=7
+2026-12-05 16:14:55 | exp5 | INFO | dup-only fold human=tong    ai=gemini_V5: n_test=20 TP=10 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=7
+2026-12-05 16:14:55 | exp5 | INFO | DUPLICATES-ONLY SPEAKER-INDEPENDENT (pooled, 450 decisions): TP=191 TN=205 FP=45 FN=9 | Acc=0.880 Prec=0.809 Rec=0.955 F1=0.876 Spec=0.820 BalAcc=0.887
+2026-12-05 16:14:55 | exp5 | INFO | Features per split: min=7 max=9; bal acc min=0.650 median=0.887 max=1.000
+2026-12-05 16:14:55 | exp5 | INFO | Accuracy per held-out speaker:
+            mean  size
+speaker               
+devit      0.950   100
+gemini_V1  0.917    36
+gemini_V2  0.850    40
+gemini_V3  1.000    44
+gemini_V4  1.000    40
+gemini_V5  1.000    40
+limhak     0.660    50
+meng       0.540    50
+tong       1.000    50
+2026-12-05 16:14:55 | exp5 | INFO | DUPLICATES-ONLY IN-SAMPLE: TP=50 TN=45 FP=5 FN=0 | Acc=0.950 Prec=0.909 Rec=1.000 F1=0.952 Spec=0.900 BalAcc=0.950
+2026-12-05 16:14:56 | exp5 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e  (UNCHANGED)
+2026-12-05 16:14:56 | exp5 | INFO | END exp5_duplicates_only.py
+2026-12-05 16:15:30 | exp5 | INFO | ======================================================================
+2026-12-05 16:15:30 | exp5 | INFO | START exp5_duplicates_only.py  (python 3.11.9, pandas 3.1.2, numpy 2.4.6)
+2026-12-05 16:15:30 | exp5 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e
+2026-12-05 16:15:30 | exp5 | INFO | Full-data selection (zeros kept): kept 7 = ['lfcc1_std', 'lfcc2_mean', 'mfcc6_std', 'syllable_rate', 'pause_mean', 'silence_speech_ratio', 'f0_std']
+2026-12-05 16:15:30 | exp5 | INFO |   dropped pause_max (r=+0.913 with pause_mean; lower train AUC (0.772 vs 0.786))
+2026-12-05 16:15:30 | exp5 | INFO |   dropped spec_centroid_mean (r=+0.891 with spec_bandwidth_mean; lower train AUC (0.755 vs 0.815))
+2026-12-05 16:15:30 | exp5 | INFO |   dropped spec_bandwidth_mean (r=-0.857 with lfcc2_mean; partner is a forced cepstral feature)
+2026-12-05 16:15:30 | exp5 | INFO | dup-only fold human=devit   ai=gemini_V1: n_test=29 TP=6 TN=20 FP=0 FN=3 acc=0.897 bal_acc=0.833 features=8
+2026-12-05 16:15:30 | exp5 | INFO | dup-only fold human=devit   ai=gemini_V2: n_test=30 TP=8 TN=19 FP=1 FN=2 acc=0.900 bal_acc=0.875 features=9
+2026-12-05 16:15:30 | exp5 | INFO | dup-only fold human=devit   ai=gemini_V3: n_test=31 TP=11 TN=18 FP=2 FN=0 acc=0.935 bal_acc=0.950 features=9
+2026-12-05 16:15:30 | exp5 | INFO | dup-only fold human=devit   ai=gemini_V4: n_test=30 TP=10 TN=18 FP=2 FN=0 acc=0.933 bal_acc=0.950 features=9
+2026-12-05 16:15:30 | exp5 | INFO | dup-only fold human=devit   ai=gemini_V5: n_test=30 TP=10 TN=20 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=8
+2026-12-05 16:15:30 | exp5 | INFO | dup-only fold human=limhak  ai=gemini_V1: n_test=19 TP=9 TN=5 FP=5 FN=0 acc=0.737 bal_acc=0.750 features=7
+2026-12-05 16:15:31 | exp5 | INFO | dup-only fold human=limhak  ai=gemini_V2: n_test=20 TP=9 TN=8 FP=2 FN=1 acc=0.850 bal_acc=0.850 features=8
+2026-12-05 16:15:31 | exp5 | INFO | dup-only fold human=limhak  ai=gemini_V3: n_test=21 TP=11 TN=3 FP=7 FN=0 acc=0.667 bal_acc=0.650 features=7
+2026-12-05 16:15:31 | exp5 | INFO | dup-only fold human=limhak  ai=gemini_V4: n_test=20 TP=10 TN=8 FP=2 FN=0 acc=0.900 bal_acc=0.900 features=8
+2026-12-05 16:15:31 | exp5 | INFO | dup-only fold human=limhak  ai=gemini_V5: n_test=20 TP=10 TN=9 FP=1 FN=0 acc=0.950 bal_acc=0.950 features=8
+2026-12-05 16:15:31 | exp5 | INFO | dup-only fold human=meng    ai=gemini_V1: n_test=19 TP=9 TN=6 FP=4 FN=0 acc=0.789 bal_acc=0.800 features=7
+2026-12-05 16:15:31 | exp5 | INFO | dup-only fold human=meng    ai=gemini_V2: n_test=20 TP=9 TN=6 FP=4 FN=1 acc=0.750 bal_acc=0.750 features=8
+2026-12-05 16:15:31 | exp5 | INFO | dup-only fold human=meng    ai=gemini_V3: n_test=21 TP=11 TN=3 FP=7 FN=0 acc=0.667 bal_acc=0.650 features=7
+2026-12-05 16:15:31 | exp5 | INFO | dup-only fold human=meng    ai=gemini_V4: n_test=20 TP=10 TN=6 FP=4 FN=0 acc=0.800 bal_acc=0.800 features=8
+2026-12-05 16:15:31 | exp5 | INFO | dup-only fold human=meng    ai=gemini_V5: n_test=20 TP=10 TN=6 FP=4 FN=0 acc=0.800 bal_acc=0.800 features=8
+2026-12-05 16:15:31 | exp5 | INFO | dup-only fold human=tong    ai=gemini_V1: n_test=19 TP=9 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=7
+2026-12-05 16:15:31 | exp5 | INFO | dup-only fold human=tong    ai=gemini_V2: n_test=20 TP=8 TN=10 FP=0 FN=2 acc=0.900 bal_acc=0.900 features=7
+2026-12-05 16:15:32 | exp5 | INFO | dup-only fold human=tong    ai=gemini_V3: n_test=21 TP=11 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=7
+2026-12-05 16:15:32 | exp5 | INFO | dup-only fold human=tong    ai=gemini_V4: n_test=20 TP=10 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=7
+2026-12-05 16:15:32 | exp5 | INFO | dup-only fold human=tong    ai=gemini_V5: n_test=20 TP=10 TN=10 FP=0 FN=0 acc=1.000 bal_acc=1.000 features=7
+2026-12-05 16:15:32 | exp5 | INFO | DUPLICATES-ONLY SPEAKER-INDEPENDENT (pooled, 450 decisions): TP=191 TN=205 FP=45 FN=9 | Acc=0.880 Prec=0.809 Rec=0.955 F1=0.876 Spec=0.820 BalAcc=0.887
+2026-12-05 16:15:32 | exp5 | INFO | Features per split: min=7 max=9; bal acc min=0.650 median=0.887 max=1.000
+2026-12-05 16:15:32 | exp5 | INFO | Accuracy per held-out speaker:
+            mean  size
+speaker               
+devit      0.950   100
+gemini_V1  0.917    36
+gemini_V2  0.850    40
+gemini_V3  1.000    44
+gemini_V4  1.000    40
+gemini_V5  1.000    40
+limhak     0.660    50
+meng       0.540    50
+tong       1.000    50
+2026-12-05 16:15:32 | exp5 | INFO | DUPLICATES-ONLY IN-SAMPLE: TP=50 TN=45 FP=5 FN=0 | Acc=0.950 Prec=0.909 Rec=1.000 F1=0.952 Spec=0.900 BalAcc=0.950
+2026-12-05 16:15:34 | exp5 | INFO | features.csv sha256 = a6a754f91ca4ece1e3e3ba0535da3b70257a387767efcece7779484858e0721e  (UNCHANGED)
+2026-12-05 16:15:34 | exp5 | INFO | END exp5_duplicates_only.py

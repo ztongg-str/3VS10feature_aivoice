@@ -1,0 +1,11 @@
+,fraction_of_20_splits_selected
+lfcc1_std,1.0
+lfcc2_mean,1.0
+mfcc6_std,1.0
+spec_bandwidth_mean,0.5
+syllable_rate,1.0
+pause_mean,0.8
+pause_max,0.85
+silence_speech_ratio,1.0
+spec_centroid_mean,0.35
+f0_std,1.0
